@@ -38,6 +38,23 @@ generation:</p>
 skips a project whose language plugin does not support licence headers. See
 the <a href="https://github.com/ARMmbed/continuous-delivery-scripts/tree/main/continuous_delivery_scripts/plugins">plugin guides</a>
 for language-specific templates and support.</p>
+<h2>Plugin-specific settings</h2>
+<p>A language plugin can override fields in a built-in <code>licenseheaders</code> profile
+by implementing <code>generate_source_licence_header_special_settings()</code>. Return
+a dictionary keyed by profile name, with only the settings that should
+change. See the upstream <a href="https://github.com/johann-petrak/licenseheaders/blob/master/default-type-settings.json"><code>licenseheaders</code> settings reference</a>
+for profile names and fields, including comment prefixes and the patterns
+used to recognise existing headers. <code>cd-license-files</code> merges the overrides
+into the built-in profiles. The default hook returns an empty dictionary,
+so the tool uses its defaults.</p>
+<p>A plugin can also define different header text by overriding
+<code>generate_source_licence_header_template()</code>. The default template contains
+a copyright notice and an SPDX licence identifier. A custom template can
+use variables such as <code>${owner}</code> and <code>${years}</code>; see the upstream
+<a href="https://github.com/johann-petrak/licenseheaders#template-names-and-files"><code>licenseheaders</code> template documentation</a>.
+The template supplies the text, and the profile formats it as comments.
+Selecting the plugin with <code>PROGRAMMING_LANGUAGE</code> applies its template and
+settings automatically.</p>
 <h2>Output</h2>
 <p>Source-file copyright and SPDX notices are applied or refreshed in the Git
 checkout. For dependency licence reporting instead, see

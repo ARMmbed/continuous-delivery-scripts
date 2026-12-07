@@ -17,6 +17,16 @@ This project was forked from version 1.7.4 of [mbed-tools-ci-scripts](https://gi
 
 [//]: # (begin_release_notes)
 
+# 4.8.3 (2026-12-07)
+
+## Bugfixes
+
+- Dependency upgrade: mypy-1.14.1 (#20260408145650)
+- :bug: Write `cd-record-secrets` baseline paths with forward slashes on Windows and Linux. (#20261207170000000000)
+- Dependency upgrade: codeql-action-4.39.5 (#20261130074153442587472)
+- Use line comments for Go licence headers so they stay above build constraints after formatting. (#20261207150000000000000)
+
+
 # 4.8.2 (2026-11-27)
 
 ## Bugfixes

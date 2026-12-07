@@ -101,6 +101,14 @@ el.replaceWith(d);
         &#34;&#34;&#34;States that licence headers can be added.&#34;&#34;&#34;
         return True
 
+    def generate_source_licence_header_special_settings(self) -&gt; Dict[str, dict]:
+        &#34;&#34;&#34;Use line-comment headers so gofmt keeps build constraints below them.&#34;&#34;&#34;
+        # Reuse proto&#39;s output format without losing Go&#39;s block-header detection.
+        go_settings = {key: value for key, value in TYPE_SETTINGS[&#34;proto&#34;].items() if key.startswith(&#34;header&#34;)}
+        # Do not consume directives immediately below an existing line header.
+        go_settings[&#34;lineCommentStartPattern&#34;] = r&#34;^\s*//(?!\s*(?:go:|\+build\b|Code generated\b))&#34;
+        return {&#34;go&#34;: go_settings}
+
     def can_get_project_metadata(self) -&gt; bool:
         &#34;&#34;&#34;States whether project metadata can be retrieved.&#34;&#34;&#34;
         return True
@@ -198,6 +206,24 @@ el.replaceWith(d);
     configuration.get_value(ConfigurationVariable.GIT_TOKEN)</code></pre>
 </details>
 <div class="desc"><p>Checks any credentials.</p></div>
+</dd>
+<dt id="continuous_delivery_scripts.plugins.golang.Go.generate_source_licence_header_special_settings"><code class="name flex">
+<span>def <span class="ident">generate_source_licence_header_special_settings</span></span>(<span>self) ‑> Dict[str, dict]</span>
+</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">def generate_source_licence_header_special_settings(self) -&gt; Dict[str, dict]:
+    &#34;&#34;&#34;Use line-comment headers so gofmt keeps build constraints below them.&#34;&#34;&#34;
+    # Reuse proto&#39;s output format without losing Go&#39;s block-header detection.
+    go_settings = {key: value for key, value in TYPE_SETTINGS[&#34;proto&#34;].items() if key.startswith(&#34;header&#34;)}
+    # Do not consume directives immediately below an existing line header.
+    go_settings[&#34;lineCommentStartPattern&#34;] = r&#34;^\s*//(?!\s*(?:go:|\+build\b|Code generated\b))&#34;
+    return {&#34;go&#34;: go_settings}</code></pre>
+</details>
+<div class="desc"><p>Use line-comment headers so gofmt keeps build constraints below them.</p></div>
 </dd>
 <dt id="continuous_delivery_scripts.plugins.golang.Go.get_current_spdx_project"><code class="name flex">
 <span>def <span class="ident">get_current_spdx_project</span></span>(<span>self, skip_dependency_download: bool = False) ‑> <a title="continuous_delivery_scripts.spdx_report.spdx_project.SpdxProject" href="../spdx_report/spdx_project.html#continuous_delivery_scripts.spdx_report.spdx_project.SpdxProject">SpdxProject</a> | None</span>
@@ -486,6 +512,7 @@ el.replaceWith(d);
 <ul class="">
 <li><code><a title="continuous_delivery_scripts.plugins.golang.Go.can_add_licence_headers" href="#continuous_delivery_scripts.plugins.golang.Go.can_add_licence_headers">can_add_licence_headers</a></code></li>
 <li><code><a title="continuous_delivery_scripts.plugins.golang.Go.check_credentials" href="#continuous_delivery_scripts.plugins.golang.Go.check_credentials">check_credentials</a></code></li>
+<li><code><a title="continuous_delivery_scripts.plugins.golang.Go.generate_source_licence_header_special_settings" href="#continuous_delivery_scripts.plugins.golang.Go.generate_source_licence_header_special_settings">generate_source_licence_header_special_settings</a></code></li>
 <li><code><a title="continuous_delivery_scripts.plugins.golang.Go.get_current_spdx_project" href="#continuous_delivery_scripts.plugins.golang.Go.get_current_spdx_project">get_current_spdx_project</a></code></li>
 <li><code><a title="continuous_delivery_scripts.plugins.golang.Go.get_related_language" href="#continuous_delivery_scripts.plugins.golang.Go.get_related_language">get_related_language</a></code></li>
 <li><code><a title="continuous_delivery_scripts.plugins.golang.Go.get_secret_registry_exclude_files" href="#continuous_delivery_scripts.plugins.golang.Go.get_secret_registry_exclude_files">get_secret_registry_exclude_files</a></code></li>

@@ -1,6 +1,6 @@
                                 3rd party IP report for continuous-delivery-scripts
 
-                                         2026-11-27 18:30:30.001780
+                                         2026-12-07 17:59:29.121184
 
 # Summary:
     Licence compliance: Compliant
@@ -57,7 +57,7 @@
     Licence source: License
     Declared licence: Apache-2.0
     Licence classifiers: None
-    Evidence: licence: boto3-1.44.12.dist-info/LICENSE; notice: boto3-1.44.12.dist-info/NOTICE
+    Evidence: licence: boto3-1.44.19.dist-info/LICENSE; notice: boto3-1.44.19.dist-info/NOTICE
     Licence compliance: Automatic licence assessment meets the configured policy.
     Licence assessment: ALLOW (automatic: ALLOW) — A permissive dependency generally permits redistribution; retain its notices and conditions.
 
@@ -75,7 +75,7 @@
     Licence source: License
     Declared licence: Apache-2.0
     Licence classifiers: None
-    Evidence: licence: botocore-1.44.12.dist-info/LICENSE.txt; notice: botocore-1.44.12.dist-info/NOTICE
+    Evidence: licence: botocore-1.44.19.dist-info/LICENSE.txt; notice: botocore-1.44.19.dist-info/NOTICE
     Licence compliance: Automatic licence assessment meets the configured policy.
     Licence assessment: ALLOW (automatic: ALLOW) — A permissive dependency generally permits redistribution; retain its notices and conditions.
 
@@ -184,7 +184,7 @@
     Licence source: License
     Declared licence: Apache-2.0
     Licence classifiers: None
-    Evidence: licence: continuous_delivery_scripts-4.8.1.dist-info/licenses/LICENSE
+    Evidence: licence: continuous_delivery_scripts-4.8.2.dist-info/licenses/LICENSE
     Licence compliance: Automatic licence assessment meets the configured policy.
 
 
@@ -196,7 +196,7 @@
     Licence source: License-Expression
     Declared licence: Apache-2.0 OR BSD-3-Clause
     Licence classifiers: None
-    Evidence: licence: cryptography-50.0.2.dist-info/licenses/LICENSE; licence: cryptography-50.0.2.dist-info/licenses/LICENSE.APACHE; licence: cryptography-50.0.2.dist-info/licenses/LICENSE.BSD
+    Evidence: licence: cryptography-51.0.1.dist-info/licenses/LICENSE; licence: cryptography-51.0.1.dist-info/licenses/LICENSE.APACHE; licence: cryptography-51.0.1.dist-info/licenses/LICENSE.BSD
     Licence compliance: Automatic licence assessment meets the configured policy.
     Licence assessment: ALLOW (automatic: ALLOW) — An OR choice of Apache-2.0 is ALLOW: A permissive dependency generally permits redistribution; retain its notices and conditions.
 
@@ -232,7 +232,7 @@
     Licence source: unknown
     Declared licence: Public Domain; BSD License; GNU General Public License (GPL)
     Licence classifiers: Public Domain; BSD License; GNU General Public License (GPL)
-    Evidence: licence: docutils-0.23.dist-info/licenses/COPYING.rst; licence: docutils-0.23.dist-info/licenses/licenses/BSD-0-Clause.rst; licence: docutils-0.23.dist-info/licenses/licenses/BSD-2-Clause.rst; licence: docutils-0.23.dist-info/licenses/licenses/gpl-3-0.txt
+    Evidence: licence: docutils-0.23.1.dist-info/licenses/COPYING.rst; licence: docutils-0.23.1.dist-info/licenses/licenses/BSD-0-Clause.rst; licence: docutils-0.23.1.dist-info/licenses/licenses/BSD-2-Clause.rst; licence: docutils-0.23.1.dist-info/licenses/licenses/gpl-3-0.txt
     Licence compliance: Automatic licence assessment does not meet the configured policy; accepted after manual review: BSD-3-Clause.
     Licence assessment: ALLOW (automatic: ALLOW) — Assessed using manually verified BSD-3-Clause because the discovered licence was unknown. A permissive dependency generally permits redistribution; retain its notices and conditions.
     Manually verified assessment licence: BSD-3-Clause (discovered: Unknown)
@@ -323,7 +323,7 @@
     Licence source: License-Expression
     Declared licence: BSD-3-Clause
     Licence classifiers: None
-    Evidence: licence: idna-3.20.dist-info/licenses/LICENSE.md
+    Evidence: licence: idna-3.21.dist-info/licenses/LICENSE.md
     Licence compliance: Automatic licence assessment meets the configured policy.
     Licence assessment: ALLOW (automatic: ALLOW) — A permissive dependency generally permits redistribution; retain its notices and conditions.
 
@@ -865,7 +865,7 @@
     Licence source: License-Expression
     Declared licence: Apache-2.0 AND CNRI-Python
     Licence classifiers: None
-    Evidence: licence: regex-2026.11.25.dist-info/licenses/LICENSE.txt
+    Evidence: licence: regex-2026.12.6.dist-info/licenses/LICENSE.txt
     Licence compliance: Automatic licence assessment does not meet the configured policy; accepted after manual review: Apache-2.0.
     Licence assessment: ALLOW (automatic: ALLOW) — Assessed using manually verified Apache-2.0 because the discovered licence could not be assessed reliably; verify any obligations omitted by the manual value. A permissive dependency generally permits redistribution; retain its notices and conditions.
     Manually verified assessment licence: Apache-2.0 (discovered: Apache-2.0 AND CNRI-Python)
@@ -1154,7 +1154,7 @@
     Licence source: License-Expression
     Declared licence: MIT
     Licence classifiers: None
-    Evidence: licence: uritools-7.0.1.dist-info/licenses/LICENSE
+    Evidence: licence: uritools-7.0.2.dist-info/licenses/LICENSE
     Licence compliance: Automatic licence assessment meets the configured policy.
     Licence assessment: ALLOW (automatic: ALLOW) — A permissive dependency generally permits redistribution; retain its notices and conditions.
 
@@ -1190,7 +1190,7 @@
     Licence source: License-Expression
     Declared licence: MIT
     Licence classifiers: MIT License
-    Evidence: licence: wcmatch-12.0.4.dist-info/licenses/LICENSE.md
+    Evidence: licence: wcmatch-13.0.dist-info/licenses/LICENSE.md
     Licence compliance: Automatic licence assessment meets the configured policy.
     Licence assessment: ALLOW (automatic: ALLOW) — A permissive dependency generally permits redistribution; retain its notices and conditions.
 
@@ -1208,7 +1208,7 @@
     Licence source: License-Expression
     Declared licence: MIT
     Licence classifiers: None
-    Evidence: licence: xmltodict-1.0.4.dist-info/licenses/LICENSE
+    Evidence: licence: xmltodict-1.0.6.dist-info/licenses/LICENSE
     Licence compliance: Automatic licence assessment meets the configured policy.
     Licence assessment: ALLOW (automatic: ALLOW) — A permissive dependency generally permits redistribution; retain its notices and conditions.
 

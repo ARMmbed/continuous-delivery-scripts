@@ -66,15 +66,19 @@ el.replaceWith(d);
     &#34;&#34;&#34;
     # copyright (https://github.com/knipknap/copyright) was first considered but
     # comprises quite a few bugs and does not seem active anymore.
-    if not get_language_specifics().can_add_licence_headers():
+    language = get_language_specifics()
+    if not language.can_add_licence_headers():
         return
-    template_string = get_language_specifics().generate_source_licence_header_template()
-    with tempfile.NamedTemporaryFile(suffix=&#34;.tmpl&#34;, delete=False) as template_file:
-        template_file_path = Path(template_file.name)
-        logger.debug(f&#34;Creates template file in {str(template_file_path)}&#34;)
-        template_file.write(template_string.encode(&#34;utf8&#34;))
-        template_file.close()
+    template_string = language.generate_source_licence_header_template()
+    special_settings = language.generate_source_licence_header_special_settings()
+    with tempfile.TemporaryDirectory() as directory:
+        template_file_path = Path(directory) / &#34;licence.tmpl&#34;
+        template_file_path.write_text(template_string, encoding=&#34;utf8&#34;)
         copyright_config = get_tool_config(template_file_path, src)
+        if special_settings:
+            settings_path = Path(directory) / &#34;licenseheaders.json&#34;
+            _write_licenseheaders_settings(settings_path, special_settings)
+            copyright_config[&#34;settings&#34;] = settings_path
         _call_licensehearders(copyright_config, verbose_count)</code></pre>
 </details>
 <div class="desc"><p>Puts a copyright notice at the top of every source file.</p>
