@@ -92,7 +92,7 @@ el.replaceWith(d);
         &#34;&#34;&#34;States whether project metadata can be retrieved.&#34;&#34;&#34;
         return False
 
-    def get_current_spdx_project(self) -&gt; Optional[&#34;SpdxProject&#34;]:
+    def get_current_spdx_project(self, skip_dependency_download: bool = False) -&gt; Optional[&#34;SpdxProject&#34;]:
         &#34;&#34;&#34;Gets current SPDX description.&#34;&#34;&#34;
         # TODO
         return None</code></pre>
@@ -135,14 +135,14 @@ el.replaceWith(d);
 <div class="desc"><p>Checks any credentials.</p></div>
 </dd>
 <dt id="continuous_delivery_scripts.plugins.docker.Docker.get_current_spdx_project"><code class="name flex">
-<span>def <span class="ident">get_current_spdx_project</span></span>(<span>self) ‑> SpdxProject | None</span>
+<span>def <span class="ident">get_current_spdx_project</span></span>(<span>self, skip_dependency_download: bool = False) ‑> SpdxProject | None</span>
 </code></dt>
 <dd>
 <details class="source">
 <summary>
 <span>Expand source code</span>
 </summary>
-<pre><code class="python">def get_current_spdx_project(self) -&gt; Optional[&#34;SpdxProject&#34;]:
+<pre><code class="python">def get_current_spdx_project(self, skip_dependency_download: bool = False) -&gt; Optional[&#34;SpdxProject&#34;]:
     &#34;&#34;&#34;Gets current SPDX description.&#34;&#34;&#34;
     # TODO
     return None</code></pre>
@@ -201,6 +201,7 @@ el.replaceWith(d);
 <li><code><a title="continuous_delivery_scripts.utils.language_specifics_base.BaseLanguage.generate_source_licence_header_template" href="../utils/language_specifics_base.html#continuous_delivery_scripts.utils.language_specifics_base.BaseLanguage.generate_source_licence_header_template">generate_source_licence_header_template</a></code></li>
 <li><code><a title="continuous_delivery_scripts.utils.language_specifics_base.BaseLanguage.get_secret_registry_exclude_files" href="../utils/language_specifics_base.html#continuous_delivery_scripts.utils.language_specifics_base.BaseLanguage.get_secret_registry_exclude_files">get_secret_registry_exclude_files</a></code></li>
 <li><code><a title="continuous_delivery_scripts.utils.language_specifics_base.BaseLanguage.get_version_tag" href="../utils/language_specifics_base.html#continuous_delivery_scripts.utils.language_specifics_base.BaseLanguage.get_version_tag">get_version_tag</a></code></li>
+<li><code><a title="continuous_delivery_scripts.utils.language_specifics_base.BaseLanguage.prepare_release" href="../utils/language_specifics_base.html#continuous_delivery_scripts.utils.language_specifics_base.BaseLanguage.prepare_release">prepare_release</a></code></li>
 <li><code><a title="continuous_delivery_scripts.utils.language_specifics_base.BaseLanguage.should_clean_before_packaging" href="../utils/language_specifics_base.html#continuous_delivery_scripts.utils.language_specifics_base.BaseLanguage.should_clean_before_packaging">should_clean_before_packaging</a></code></li>
 <li><code><a title="continuous_delivery_scripts.utils.language_specifics_base.BaseLanguage.should_include_spdx_in_package" href="../utils/language_specifics_base.html#continuous_delivery_scripts.utils.language_specifics_base.BaseLanguage.should_include_spdx_in_package">should_include_spdx_in_package</a></code></li>
 <li><code><a title="continuous_delivery_scripts.utils.language_specifics_base.BaseLanguage.tag_release" href="../utils/language_specifics_base.html#continuous_delivery_scripts.utils.language_specifics_base.BaseLanguage.tag_release">tag_release</a></code></li>
@@ -211,7 +212,7 @@ el.replaceWith(d);
 </dl>
 </section>
 </article>
-<nav id="sidebar">
+<nav id="sidebar"><a href="../guides/index.html">Task guides</a> · 
 <div class="toc">
 <ul></ul>
 </div>

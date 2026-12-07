@@ -67,6 +67,10 @@ class BaseLanguage(ABC):
         """Generates the template of the licence header which is put at the top of source files."""
         return _generate_generic_licence_header_template()
 
+    def generate_source_licence_header_special_settings(self) -> Dict[str, dict]:
+        """Returns overrides for built-in licenseheaders profiles, keyed by file type."""
+        return {}
+
     def can_add_licence_headers(self) -> bool:
         """States whether licence headers can be added."""
         return False
@@ -86,6 +90,10 @@ class BaseLanguage(ABC):
     def should_clean_before_packaging(self) -> bool:
         """States whether the repository must be cleaned before packaging happens."""
         return False
+
+    def prepare_release(self, root: Path, version: str, is_new_version: bool) -> List[Path]:
+        """Prepare language-specific files for a new release; return paths to stage."""
+        return []
 
     def tag_release(self, git: GitWrapper, version: str, shortcuts: Dict[str, bool]) -> None:
         """Tags release commit."""
@@ -121,7 +129,7 @@ class BaseLanguage(ABC):
         pass
 
     @abstractmethod
-    def get_current_spdx_project(self) -> Optional["SpdxProject"]:
+    def get_current_spdx_project(self, skip_dependency_download: bool = False) -> Optional["SpdxProject"]:
         """Gets current project SPDX."""
         pass
 

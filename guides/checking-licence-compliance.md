@@ -6,11 +6,16 @@ Use `cd-check-licence-compliance` as a CI gate or local check when you need to
 assess the project and its dependencies against the configured licence policy
 without generating SPDX documents. The command writes no files by default.
 
+When `FILE_LICENCE_IDENTIFIER` is one exact SPDX identifier, CDS also checks
+that the configured project licence file exists and matches that identifier
+before dependency compliance runs. Compound licence expressions skip this
+project-file check.
+
 ## Inputs and example
 
-Install the dependencies you intend to audit and select a language plugin that
-provides project metadata. Configure `ACCEPTED_THIRD_PARTY_LICENCES` and any
-documented manual reviews in `[ProjectConfig]` in `pyproject.toml`. Then run:
+Select a language plugin that provides project metadata. Configure
+`ACCEPTED_THIRD_PARTY_LICENCES` and any documented manual reviews in
+`[ProjectConfig]` in `pyproject.toml`. Then run:
 
 ```bash
 cd-check-licence-compliance
@@ -27,6 +32,11 @@ cd-check-licence-compliance --output-dir licensing
 The optional `--output-dir` (`-o`) writes `third_party_IP_report.html`, `.csv`,
 `.txt` and `.json`. It does not create `.spdx` files. The reports are written
 before the compliance check, so they remain available if the check fails.
+
+For Go projects, CDS downloads module dependencies automatically before running
+licence analysis so CI does not need a separate `go mod download all` step.
+Pass `--skip-dependency-download` when your environment already prefetches the
+required dependencies and you want to skip that extra work.
 
 ## Result
 
@@ -49,5 +59,7 @@ for the limits and report provenance.
 To generate SPDX tag-value documents as well as reports, use
 [`cd-generate-spdx`](generating-an-spdx-sbom.md). See
 [third-party IP reporting](third-party-ip-reporting.md) for more on reviewing
-the summaries and [project configuration](reading-project-configuration.md)
-for the shared settings.
+the summaries, [project configuration](reading-project-configuration.md)
+for the shared settings, and
+[syncing the project licence file](syncing-project-licence.md) for the
+top-level project licence workflow.

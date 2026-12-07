@@ -17,6 +17,120 @@ This project was forked from version 1.7.4 of [mbed-tools-ci-scripts](https://gi
 
 [//]: # (begin_release_notes)
 
+# 4.8.2 (2026-11-27)
+
+## Bugfixes
+
+- Dependency upgrade: codeql-action-4.39.2 (#20261106073318184964262)
+- Dependency upgrade: codeql-action-4.39.3 (#20261116073210202083653)
+- Dependency upgrade: scorecard-action-2.6.0 (#20261123073737291628905)
+- Dependency upgrade: codeql-action-4.39.4 (#20261124073317024678489)
+- :bug: Skip licence-header insertion for opencode skill files named `SKILL.md`. (#20261127120000000000000)
+
+
+# 4.8.1 (2026-10-27)
+
+## Bugfixes
+
+- Publish nested documentation guides and rewrite relative guide links to their HTML pages. (#20261027155800)
+- Dependency upgrade: codeql-action-4.39.1 (#20261026073558277574632)
+
+## Improved Documentation
+
+- Document CDS philosophy, external tool integrations, and the full command list in the README. (#20261027164000)
+
+
+# 4.8.0 (2026-10-19)
+
+## Features
+
+- :sparkles: [GO plugin] Update locally resolved internal module requirements to the coordinated project release version before publication. (#20261019)
+
+## Bugfixes
+
+- Dependency upgrade: scorecard-action-2.5.0 (#20261014161739179934764)
+- Dependency upgrade: codeql-action-4.39.0 (#20261019063906245242966)
+
+## Improved Documentation
+
+- :books: Add landing pages for CDS plugins and an index linking their task guides. (#20261019)
+
+
+# 4.7.0 (2026-10-14)
+
+## Features
+
+- :mag: Add `cd-check-project-config` to validate CDS `ProjectConfig` values and licence-assessment policy settings. (#202610141910000000001)
+
+## Bugfixes
+
+- :link: Link the project licence shown in the HTML third-party report to the configured repository licence file. (#202610142015000000001)
+
+## Improved Documentation
+
+- :books: Add guides for checking project configuration and for the project licence sync and obligations commands. (#202610142140000000001)
+
+
+# 4.6.0 (2026-10-14)
+
+## Features
+
+- :page_facing_up: Add `cd-sync-project-licence` to fetch, create, and validate a configured single project licence file. (#202610141745000000001)
+- :books: Add `cd-describe-licence-obligations` to report obligations for a configured single SPDX licence using SPDX, choosealicense.com, and OSADL data. (#202610141745000000002)
+
+## Bugfixes
+
+- :hammer_and_wrench: Make `cd-check-licence-compliance` validate a configured single project licence file before dependency compliance checks. (#202610141745000000003)
+- Dependency upgrade: codeql-action-4.38.3 (#20261012200235030049504)
+- Dependency upgrade: upload-artifact-7.0.2 (#20261012200454195538682)
+
+
+# 4.5.0 (2026-10-12)
+
+## Features
+
+- :sparkles: [GO plugin] Link generated API pages back to task guides, including nested Go packages. (#20261012)
+- :sparkles: [GO plugin] Resolve Go documentation targets from MODULE_TO_DOCUMENT without requiring Go package patterns. (#2026101201)
+- :sparkles: Reuse discovery files from a project's root, guides or documented module before generating missing files. (#2026101202)
+- :sparkles: Add Schema.org JSON-LD to documentation landing and guide pages so their purpose and published URLs are clear to search engines. (#2026101203)
+- :sparkles: Render documentation landing and guide pages from packaged Jinja2 templates to make their HTML layout easier to maintain. (#2026101204)
+- :sparkles: Render generated `robots.txt`, `llms.txt` and `llms-full.txt` from Jinja2 templates to make discovery-file layouts easier to maintain. (#2026101205)
+- :sparkles: Generate `robots.txt`, `sitemap.xml`, `llms.txt` and `llms-full.txt` so search engines and AI assistants can discover published documentation. (#2026101206)
+- :sparkles: Verify a public GitHub Pages URL for documentation discovery when no documentation site URL is configured. (#2026101207)
+
+## Bugfixes
+
+- :bug: [GO plugin] Honour relative documentation output paths when running doc2go from a module directory. (#20261012)
+- :recycle: Separate GitHub-specific URL helpers from generic Git repository and documentation code. (#2026101201)
+
+
+# 4.4.4 (2026-10-05)
+
+## Bugfixes
+
+- :bug: Improve Towncrier Markdown changelog handling (https://github.com/twisted/towncrier/issues/758) and document the required configuration. (#181)
+
+
+# 4.4.3 (2026-10-05)
+
+## Bugfixes
+
+- Dependency upgrade: spdx-tools-0.8.5 (#20260930063346309096734)
+- :book: `[GO Plugin]` Enable code documentation generation (#20261002163549750144200)
+- :bug: Preserve markdown changelog headings by promoting the latest Towncrier release title to a heading and demoting its section headings so GitHub renders release notes correctly. (#20261002184519412000000)
+- :bug: Fix Go workspace licence compliance checks by resolving each module path with `GOWORK=off` so multi-module repositories do not fail JSON parsing. (#20261002184611823000000)
+- :bug: Automatically run `go mod download all` for detected Go modules before licence and SPDX dependency analysis, with config and command-line opt-outs for CI setups that already prefetch dependencies. (#20261002191514321000000)
+
+
+4.4.2 (2026-10-02)
+
+# Bugfixes
+
+- Fix Go licence reporting for submodule projects by staging a root LICENSE file into each module before running go-licenses. (#202610020905)
+- Dependency upgrade: towncrier-24.8.0 (#20261002111605673453286)
+- :recycle: `[GO Plugin]` Improve the TPIP, licensing checks for go project so report is clearer (#20261002120906834725100)
+
+
 "4.4.1" (2026-10-01)
 ====================
 

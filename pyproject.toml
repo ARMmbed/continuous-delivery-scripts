@@ -20,6 +20,7 @@ DOCUMENTATION_DEFAULT_OUTPUT_PATH = "local_docs"
 DOCUMENTATION_PRODUCTION_OUTPUT_PATH = "docs"
 DOCUMENTATION_GUIDES_DIR = "guides"
 DOCUMENTATION_GUIDES_OUTPUT_FOLDER = "guides"
+DOCUMENTATION_SITE_URL = "https://armmbed.github.io/continuous-delivery-scripts/"
 VERSION_FILE_PATH = "continuous_delivery_scripts/_version.py"
 CHANGELOG_FILE_PATH = "CHANGELOG.md"
 PROGRAMMING_LANGUAGE = "Python"
@@ -100,7 +101,10 @@ patch = "news/*.bugfix"
 directory = "news"
 filename = "CHANGELOG.md"
 package = "continuous_delivery_scripts"
-title_format = "{version} ({project_date})"
+# Towncrier's newer Markdown behaviour requires the heading marker in
+# title_format. Keep this explicit until the regression/behaviour change is
+# clearer upstream.
+title_format = "# {version} ({project_date})"
 start_string = """
 [//]: # (begin_release_notes)
 """

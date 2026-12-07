@@ -8,14 +8,11 @@ import sys
 
 import argparse
 import logging
-import os
-import subprocess
 from continuous_delivery_scripts.utils.versioning import calculate_version, determine_version_string
 from typing import Optional, Tuple, Dict
 
-from continuous_delivery_scripts.utils.configuration import configuration, ConfigurationVariable
+from continuous_delivery_scripts.utils.changelog import generate_changelog
 from continuous_delivery_scripts.utils.definitions import CommitType
-from continuous_delivery_scripts.utils.filesystem_helpers import cd
 from continuous_delivery_scripts.utils.logging import log_exception, set_log_level
 
 logger = logging.getLogger(__name__)
@@ -48,9 +45,7 @@ def _generate_changelog(version: Optional[str], use_news_files: bool) -> None:
     """
     if use_news_files:
         logger.info(":: Generating a new changelog")
-        project_config_path = configuration.get_value(ConfigurationVariable.PROJECT_CONFIG)
-        with cd(os.path.dirname(project_config_path)):
-            subprocess.check_call(["towncrier", "build", "--yes", '--name=""', f'--version="{version}"'])
+        generate_changelog(version)
 
 
 def main() -> None:

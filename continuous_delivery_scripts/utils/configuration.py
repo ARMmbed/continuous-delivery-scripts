@@ -109,6 +109,12 @@ class ConfigurationVariable(enum.Enum):
     """Project-specific records explaining manual reviews of REVIEW assessments."""
     LICENCE_ASSESSMENT_FAIL_ON = 45
     """Optional top-level list of assessment statuses that fail compliance checks."""
+    SKIP_DEPENDENCY_DOWNLOAD_FOR_LICENSING = 46
+    """Skip automatic dependency downloads before licence and SPDX dependency analysis."""
+    DOCUMENTATION_SITE_URL = 47
+    """Optional public base URL of the generated documentation website."""
+    LICENCE_FILE_PATH = 48
+    """Relative or absolute path to the project's top-level licence file."""
 
     @staticmethod
     def choices() -> List[str]:
@@ -219,9 +225,11 @@ class StaticConfig(GenericConfig):
     LICENCE_ASSESSMENT_FAIL_ON = None
     """When unset, use fail_on from the embedded or project licence assessment rules."""
     GENERATE_LICENSING_SUMMARY_ON_RELEASE = False
+    SKIP_DEPENDENCY_DOWNLOAD_FOR_LICENSING = False
     DEPENDENCY_UPDATE_NEWS_MESSAGE = "Dependency upgrade: {message}"
     DEPENDENCY_UPDATE_NEWS_TYPE = NewsType.bugfix
     DEPENDENCY_UPDATE_BRANCH_PATTERN = r"^\s*[Dd]ependabot\/.+\/(?P<DEPENDENCY>.+)"
+    LICENCE_FILE_PATH = "LICENSE"
     ACCEPTED_THIRD_PARTY_LICENCES = [
         "Apache-2.0",
         "BSD*",

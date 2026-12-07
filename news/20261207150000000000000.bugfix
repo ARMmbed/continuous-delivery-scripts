@@ -1,0 +1,1 @@
+Use line comments for Go licence headers so they stay above build constraints after formatting.

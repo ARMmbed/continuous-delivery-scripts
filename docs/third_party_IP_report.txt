@@ -1,17 +1,35 @@
                                 3rd party IP report for continuous-delivery-scripts
 
-                                         2026-10-01 16:56:16.439318
+                                         2026-11-27 18:30:30.001780
 
 # Summary:
     Licence compliance: Compliant
     Details: The project is licensed under the Apache-2.0 licence. The project and all assessed dependencies meet the configured licence policy, including any documented manual reviews.
     Missing dependencies: None
-    Unknown licences: click-default-group, docutils, python-dateutil
+    Unknown licences: docutils, python-dateutil
     Undocumented exemptions: None
-    Dependency licence assessment: ALLOW: 63; REVIEW: 0; MANUALLY_REVIEWED: 2; DENY: 0; UNKNOWN: 0
+    Dependency licence assessment: ALLOW: 64; REVIEW: 0; MANUALLY_REVIEWED: 2; DENY: 0; UNKNOWN: 0
     Licence assessment is advisory; allowlist compliance is evaluated separately.
 
 # More details:
+
+- beartype:
+    [X] Compliant?
+    [X] Dependency?
+    URL: https://github.com/beartype/beartype/releases
+    Licence: MIT
+    Licence source: License-Expression
+    Declared licence: MIT
+    Licence classifiers: MIT License
+    Evidence: licence: beartype-0.23.1.dist-info/licenses/LICENSE
+    Licence compliance: Automatic licence assessment meets the configured policy.
+    Licence assessment: ALLOW (automatic: ALLOW) — A permissive dependency generally permits redistribution; retain its notices and conditions.
+
+
+    Project licence compared: Apache-2.0
+    Assessment rule: permissive-dependency (built-in)
+
+
 
 - boolean.py:
     [X] Compliant?
@@ -39,7 +57,7 @@
     Licence source: License
     Declared licence: Apache-2.0
     Licence classifiers: None
-    Evidence: licence: boto3-1.43.106.dist-info/LICENSE; notice: boto3-1.43.106.dist-info/NOTICE
+    Evidence: licence: boto3-1.44.12.dist-info/LICENSE; notice: boto3-1.44.12.dist-info/NOTICE
     Licence compliance: Automatic licence assessment meets the configured policy.
     Licence assessment: ALLOW (automatic: ALLOW) — A permissive dependency generally permits redistribution; retain its notices and conditions.
 
@@ -57,7 +75,7 @@
     Licence source: License
     Declared licence: Apache-2.0
     Licence classifiers: None
-    Evidence: licence: botocore-1.43.106.dist-info/LICENSE.txt; notice: botocore-1.43.106.dist-info/NOTICE
+    Evidence: licence: botocore-1.44.12.dist-info/LICENSE.txt; notice: botocore-1.44.12.dist-info/NOTICE
     Licence compliance: Automatic licence assessment meets the configured policy.
     Licence assessment: ALLOW (automatic: ALLOW) — A permissive dependency generally permits redistribution; retain its notices and conditions.
 
@@ -75,7 +93,7 @@
     Licence source: License-Expression
     Declared licence: MIT
     Licence classifiers: MIT License
-    Evidence: licence: bracex-3.0.1.dist-info/licenses/LICENSE.md
+    Evidence: licence: bracex-3.2.4.dist-info/licenses/LICENSE.md
     Licence compliance: Automatic licence assessment meets the configured policy.
     Licence assessment: ALLOW (automatic: ALLOW) — A permissive dependency generally permits redistribution; retain its notices and conditions.
 
@@ -93,7 +111,7 @@
     Licence source: License
     Declared licence: MPL-2.0
     Licence classifiers: Mozilla Public License 2.0 (MPL 2.0)
-    Evidence: licence: certifi-2026.7.22.dist-info/licenses/LICENSE
+    Evidence: licence: certifi-2026.11.20.dist-info/licenses/LICENSE
     Licence compliance: Automatic licence assessment meets the configured policy.
     Licence assessment: MANUALLY_REVIEWED (automatic: REVIEW) — Weak copyleft obligations depend on modification, linking and how the work is distributed.
 
@@ -130,7 +148,7 @@
     Licence source: License
     Declared licence: MIT
     Licence classifiers: None
-    Evidence: licence: charset_normalizer-3.5.2.dist-info/licenses/LICENSE
+    Evidence: licence: charset_normalizer-3.5.3.dist-info/licenses/LICENSE
     Licence compliance: Automatic licence assessment meets the configured policy.
     Licence assessment: ALLOW (automatic: ALLOW) — A permissive dependency generally permits redistribution; retain its notices and conditions.
 
@@ -148,28 +166,9 @@
     Licence source: License-Expression
     Declared licence: BSD-3-Clause
     Licence classifiers: None
-    Evidence: licence: click-8.5.0.dist-info/licenses/LICENSE.txt
+    Evidence: licence: click-8.5.1.dist-info/licenses/LICENSE.txt
     Licence compliance: Automatic licence assessment meets the configured policy.
     Licence assessment: ALLOW (automatic: ALLOW) — A permissive dependency generally permits redistribution; retain its notices and conditions.
-
-
-    Project licence compared: Apache-2.0
-    Assessment rule: permissive-dependency (built-in)
-
-
-
-- click-default-group:
-    [X] Compliant?
-    [X] Dependency?
-    URL: https://github.com/click-contrib/click-default-group
-    Licence: Unknown
-    Licence source: unknown
-    Declared licence: Public Domain
-    Licence classifiers: Public Domain
-    Evidence: licence: click_default_group-1.2.4.dist-info/LICENSE
-    Licence compliance: Automatic licence assessment does not meet the configured policy; accepted after manual review: BSD-3-Clause.
-    Licence assessment: ALLOW (automatic: ALLOW) — Assessed using manually verified BSD-3-Clause because the discovered licence was unknown. A permissive dependency generally permits redistribution; retain its notices and conditions.
-    Manually verified assessment licence: BSD-3-Clause (discovered: Unknown)
 
 
     Project licence compared: Apache-2.0
@@ -185,7 +184,7 @@
     Licence source: License
     Declared licence: Apache-2.0
     Licence classifiers: None
-    Evidence: licence: continuous_delivery_scripts-4.4.0.dist-info/licenses/LICENSE
+    Evidence: licence: continuous_delivery_scripts-4.8.1.dist-info/licenses/LICENSE
     Licence compliance: Automatic licence assessment meets the configured policy.
 
 
@@ -283,12 +282,12 @@
 - GitPython:
     [X] Compliant?
     [X] Dependency?
-    URL: https://gitpython.readthedocs.io/en/stable/
+    URL: https://github.com/gitpython-developers/GitPython/blob/main/doc/source/changes.rst
     Licence: BSD-3-Clause
     Licence source: License
     Declared licence: BSD-3-Clause
     Licence classifiers: None
-    Evidence: licence: gitpython-3.2.0.dist-info/licenses/AUTHORS; licence: gitpython-3.2.0.dist-info/licenses/LICENSE
+    Evidence: licence: gitpython-3.2.1.dist-info/licenses/AUTHORS; licence: gitpython-3.2.1.dist-info/licenses/LICENSE
     Licence compliance: Automatic licence assessment meets the configured policy.
     Licence assessment: ALLOW (automatic: ALLOW) — A permissive dependency generally permits redistribution; retain its notices and conditions.
 
@@ -325,24 +324,6 @@
     Declared licence: BSD-3-Clause
     Licence classifiers: None
     Evidence: licence: idna-3.20.dist-info/licenses/LICENSE.md
-    Licence compliance: Automatic licence assessment meets the configured policy.
-    Licence assessment: ALLOW (automatic: ALLOW) — A permissive dependency generally permits redistribution; retain its notices and conditions.
-
-
-    Project licence compared: Apache-2.0
-    Assessment rule: permissive-dependency (built-in)
-
-
-
-- Incremental:
-    [X] Compliant?
-    [X] Dependency?
-    URL: https://github.com/twisted/incremental/blob/trunk/NEWS.rst
-    Licence: MIT
-    Licence source: License-Classifier
-    Declared licence: MIT License
-    Licence classifiers: MIT License
-    Evidence: licence: incremental-24.11.0.dist-info/licenses/LICENSE
     Licence compliance: Automatic licence assessment meets the configured policy.
     Licence assessment: ALLOW (automatic: ALLOW) — A permissive dependency generally permits redistribution; retain its notices and conditions.
 
@@ -432,7 +413,7 @@
     Licence source: License-Classifier
     Declared licence: MIT License
     Licence classifiers: MIT License
-    Evidence: licence: jellyfish-1.2.1.dist-info/licenses/LICENSE
+    Evidence: licence: jellyfish-1.3.0.dist-info/licenses/LICENSE
     Licence compliance: Automatic licence assessment meets the configured policy.
     Licence assessment: ALLOW (automatic: ALLOW) — A permissive dependency generally permits redistribution; retain its notices and conditions.
 
@@ -558,7 +539,7 @@
     Licence source: License-Expression
     Declared licence: BSD-3-Clause
     Licence classifiers: None
-    Evidence: licence: markdown-3.11.dist-info/licenses/LICENSE.md
+    Evidence: licence: markdown-3.11.4.dist-info/licenses/LICENSE.md
     Licence compliance: Automatic licence assessment meets the configured policy.
     Licence assessment: ALLOW (automatic: ALLOW) — A permissive dependency generally permits redistribution; retain its notices and conditions.
 
@@ -576,7 +557,7 @@
     Licence source: License-Classifier
     Declared licence: MIT License
     Licence classifiers: MIT License
-    Evidence: licence: markdown_it_py-4.2.0.dist-info/licenses/LICENSE; licence: markdown_it_py-4.2.0.dist-info/licenses/LICENSE.markdown-it
+    Evidence: licence: markdown_it_py-4.3.0.dist-info/licenses/LICENSE; licence: markdown_it_py-4.3.0.dist-info/licenses/LICENSE.markdown-it
     Licence compliance: Automatic licence assessment meets the configured policy.
     Licence assessment: ALLOW (automatic: ALLOW) — A permissive dependency generally permits redistribution; retain its notices and conditions.
 
@@ -594,7 +575,7 @@
     Licence source: License-Expression
     Declared licence: BSD-3-Clause
     Licence classifiers: None
-    Evidence: licence: markupsafe-3.0.3.dist-info/licenses/LICENSE.txt
+    Evidence: licence: markupsafe-3.0.4.dist-info/licenses/LICENSE.txt
     Licence compliance: Automatic licence assessment meets the configured policy.
     Licence assessment: ALLOW (automatic: ALLOW) — A permissive dependency generally permits redistribution; retain its notices and conditions.
 
@@ -630,7 +611,7 @@
     Licence source: License-Expression
     Declared licence: MIT
     Licence classifiers: None
-    Evidence: licence: more_itertools-11.1.0.dist-info/licenses/LICENSE
+    Evidence: licence: more_itertools-11.2.1.dist-info/licenses/LICENSE
     Licence compliance: Automatic licence assessment meets the configured policy.
     Licence assessment: ALLOW (automatic: ALLOW) — A permissive dependency generally permits redistribution; retain its notices and conditions.
 
@@ -648,7 +629,7 @@
     Licence source: License
     Declared licence: MIT
     Licence classifiers: None
-    Evidence: licence: nh3-0.3.7.dist-info/licenses/LICENSE
+    Evidence: licence: nh3-0.3.8.dist-info/licenses/LICENSE
     Licence compliance: Automatic licence assessment meets the configured policy.
     Licence assessment: ALLOW (automatic: ALLOW) — A permissive dependency generally permits redistribution; retain its notices and conditions.
 
@@ -666,7 +647,7 @@
     Licence source: License-Expression
     Declared licence: Apache-2.0 OR BSD-2-Clause
     Licence classifiers: None
-    Evidence: licence: packaging-26.3.dist-info/licenses/LICENSE; licence: packaging-26.3.dist-info/licenses/LICENSE.APACHE; licence: packaging-26.3.dist-info/licenses/LICENSE.BSD
+    Evidence: licence: packaging-26.4.dist-info/licenses/LICENSE; licence: packaging-26.4.dist-info/licenses/LICENSE.APACHE; licence: packaging-26.4.dist-info/licenses/LICENSE.BSD
     Licence compliance: Automatic licence assessment meets the configured policy.
     Licence assessment: ALLOW (automatic: ALLOW) — An OR choice of Apache-2.0 is ALLOW: A permissive dependency generally permits redistribution; retain its notices and conditions.
 
@@ -680,7 +661,7 @@
     [X] Compliant?
     [X] Dependency?
     URL: https://pdoc3.github.io/pdoc/
-    Licence: AGPL-3.0
+    Licence: AGPL-3.0-only
     Licence source: License
     Declared licence: AGPL-3.0
     Licence classifiers: GNU Affero General Public License v3 or later (AGPLv3+)
@@ -739,7 +720,7 @@
     Licence source: License-Expression
     Declared licence: BSD-3-Clause
     Licence classifiers: None
-    Evidence: licence: pycparser-3.0.dist-info/licenses/LICENSE
+    Evidence: licence: pycparser-3.12.dist-info/licenses/LICENSE
     Licence compliance: Automatic licence assessment meets the configured policy.
     Licence assessment: ALLOW (automatic: ALLOW) — A permissive dependency generally permits redistribution; retain its notices and conditions.
 
@@ -830,7 +811,7 @@
     Licence source: License
     Declared licence: MIT
     Licence classifiers: MIT License
-    Evidence: licence: pyyaml-6.0.3.dist-info/licenses/LICENSE
+    Evidence: licence: pyyaml-6.0.4.dist-info/licenses/LICENSE
     Licence compliance: Automatic licence assessment meets the configured policy.
     Licence assessment: ALLOW (automatic: ALLOW) — A permissive dependency generally permits redistribution; retain its notices and conditions.
 
@@ -884,7 +865,7 @@
     Licence source: License-Expression
     Declared licence: Apache-2.0 AND CNRI-Python
     Licence classifiers: None
-    Evidence: licence: regex-2026.9.29.dist-info/licenses/LICENSE.txt
+    Evidence: licence: regex-2026.11.25.dist-info/licenses/LICENSE.txt
     Licence compliance: Automatic licence assessment does not meet the configured policy; accepted after manual review: Apache-2.0.
     Licence assessment: ALLOW (automatic: ALLOW) — Assessed using manually verified Apache-2.0 because the discovered licence could not be assessed reliably; verify any obligations omitted by the manual value. A permissive dependency generally permits redistribution; retain its notices and conditions.
     Manually verified assessment licence: Apache-2.0 (discovered: Apache-2.0 AND CNRI-Python)
@@ -975,7 +956,7 @@
     Licence source: License
     Declared licence: Apache License 2.0
     Licence classifiers: Apache Software License
-    Evidence: licence: s3transfer-0.19.2.dist-info/LICENSE.txt; notice: s3transfer-0.19.2.dist-info/NOTICE.txt
+    Evidence: licence: s3transfer-0.19.3.dist-info/LICENSE.txt; notice: s3transfer-0.19.3.dist-info/NOTICE.txt
     Licence compliance: Automatic licence assessment meets the configured policy.
     Licence assessment: ALLOW (automatic: ALLOW) — A permissive dependency generally permits redistribution; retain its notices and conditions.
 
@@ -994,6 +975,24 @@
     Declared licence: BSD-3-Clause
     Licence classifiers: None
     Evidence: licence: secretstorage-3.5.0.dist-info/licenses/LICENSE
+    Licence compliance: Automatic licence assessment meets the configured policy.
+    Licence assessment: ALLOW (automatic: ALLOW) — A permissive dependency generally permits redistribution; retain its notices and conditions.
+
+
+    Project licence compared: Apache-2.0
+    Assessment rule: permissive-dependency (built-in)
+
+
+
+- semantic-version:
+    [X] Compliant?
+    [X] Dependency?
+    URL: https://github.com/rbarrois/python-semanticversion
+    Licence: 0BSD
+    Licence source: License
+    Declared licence: BSD
+    Licence classifiers: BSD License
+    Evidence: licence: semantic_version-2.10.0.dist-info/LICENSE
     Licence compliance: Automatic licence assessment meets the configured policy.
     Licence assessment: ALLOW (automatic: ALLOW) — A permissive dependency generally permits redistribution; retain its notices and conditions.
 
@@ -1078,12 +1077,12 @@
 - spdx-tools:
     [X] Compliant?
     [X] Dependency?
-    URL: https://github.com/spdx/tools-python
+    URL: https://github.com/spdx/tools-python/blob/main/CHANGELOG.md
     Licence: Apache-2.0
-    Licence source: License
+    Licence source: License-Expression
     Declared licence: Apache-2.0
-    Licence classifiers: Apache Software License
-    Evidence: licence: spdx_tools-0.6.1.dist-info/LICENSE
+    Licence classifiers: None
+    Evidence: licence: spdx_tools-0.8.5.dist-info/licenses/LICENSE
     Licence compliance: Automatic licence assessment meets the configured policy.
     Licence assessment: ALLOW (automatic: ALLOW) — A permissive dependency generally permits redistribution; retain its notices and conditions.
 
@@ -1114,12 +1113,12 @@
 - towncrier:
     [X] Compliant?
     [X] Dependency?
-    URL: https://github.com/twisted/towncrier
+    URL: https://pypi.org/project/towncrier
     Licence: MIT
-    Licence source: License
+    Licence source: License-Expression
     Declared licence: MIT
     Licence classifiers: MIT License
-    Evidence: licence: towncrier-22.12.0.dist-info/LICENSE
+    Evidence: licence: towncrier-26.9.0.dist-info/licenses/LICENSE
     Licence compliance: Automatic licence assessment meets the configured policy.
     Licence assessment: ALLOW (automatic: ALLOW) — A permissive dependency generally permits redistribution; retain its notices and conditions.
 
@@ -1138,6 +1137,24 @@
     Declared licence: Apache-2.0
     Licence classifiers: None
     Evidence: licence: twine-7.0.0.dist-info/licenses/LICENSE
+    Licence compliance: Automatic licence assessment meets the configured policy.
+    Licence assessment: ALLOW (automatic: ALLOW) — A permissive dependency generally permits redistribution; retain its notices and conditions.
+
+
+    Project licence compared: Apache-2.0
+    Assessment rule: permissive-dependency (built-in)
+
+
+
+- uritools:
+    [X] Compliant?
+    [X] Dependency?
+    URL: https://github.com/tkem/uritools/blob/master/CHANGELOG.rst
+    Licence: MIT
+    Licence source: License-Expression
+    Declared licence: MIT
+    Licence classifiers: None
+    Evidence: licence: uritools-7.0.1.dist-info/licenses/LICENSE
     Licence compliance: Automatic licence assessment meets the configured policy.
     Licence assessment: ALLOW (automatic: ALLOW) — A permissive dependency generally permits redistribution; retain its notices and conditions.
 
@@ -1173,7 +1190,7 @@
     Licence source: License-Expression
     Declared licence: MIT
     Licence classifiers: MIT License
-    Evidence: licence: wcmatch-11.0.1.dist-info/licenses/LICENSE.md
+    Evidence: licence: wcmatch-12.0.4.dist-info/licenses/LICENSE.md
     Licence compliance: Automatic licence assessment meets the configured policy.
     Licence assessment: ALLOW (automatic: ALLOW) — A permissive dependency generally permits redistribution; retain its notices and conditions.
 

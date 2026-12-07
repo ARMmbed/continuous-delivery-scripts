@@ -48,7 +48,10 @@ setup(
             f"cd-generate-docs={SOURCE_DIR}.generate_docs:main",
             f"cd-tag-and-release={SOURCE_DIR}.tag_and_release:main",
             f"cd-get-config={SOURCE_DIR}.get_config:main",
+            f"cd-check-project-config={SOURCE_DIR}.check_project_config:main",
             f"cd-license-files={SOURCE_DIR}.license_files:main",
+            f"cd-sync-project-licence={SOURCE_DIR}.sync_project_licence:main",
+            f"cd-describe-licence-obligations={SOURCE_DIR}.describe_licence_obligations:main",
             f"cd-generate-spdx={SOURCE_DIR}.report_third_party_ip:main",
             f"cd-check-licence-compliance={SOURCE_DIR}.check_licence_compliance:main",
             f"cd-detect-secrets={SOURCE_DIR}.detect_secrets:main",
@@ -74,7 +77,7 @@ setup(
     install_requires=[
         "setuptools",
         "gitpython",
-        "towncrier==22.12.0",
+        "towncrier==26.9.0",
         "pyautoversion~=1.2.0",
         # FIXME change when https://github.com/pdoc3/pdoc/issues/299 is fixed
         "pdoc3==0.11.6",
@@ -85,9 +88,8 @@ setup(
         "boto3",
         "detect-secrets[gibberish]==1.5.0",
         "packaging",
-        "licenseheaders<0.8.9",
-        # The SPDX writer uses the legacy `spdx` namespace removed in spdx-tools 0.7.
-        "spdx-tools==0.6.1",
+        "licenseheaders>=0.8.7,<0.8.9",
+        "spdx-tools==0.8.5",
         "license-expression",
         "wcmatch",
         "jellyfish",
@@ -100,7 +102,10 @@ setup(
     long_description=long_description,
     name=PROJECT_SLUG,
     packages=find_packages(include=[SOURCE_DIR, f"{SOURCE_DIR}.*"]),
-    package_data={f"{SOURCE_DIR}.spdx_report": ["templates/*.jinja2", "data/*.toml"]},
+    package_data={
+        SOURCE_DIR: ["templates/*.jinja2"],
+        f"{SOURCE_DIR}.spdx_report": ["templates/*.jinja2", "data/*.toml"],
+    },
     python_requires=">=3.10,<4",
     url=f"https://github.com/ARMmbed/{PROJECT_SLUG}",
     project_urls={

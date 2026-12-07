@@ -12,6 +12,10 @@ from typing import TYPE_CHECKING
 
 from continuous_delivery_scripts.language_specifics import get_language_specifics
 from continuous_delivery_scripts.spdx_report.licence_assessment import LicenceAssessment
+from continuous_delivery_scripts.spdx_report.project_licensing import (
+    ensure_project_licence_file_conforms,
+    has_single_project_licence_identifier,
+)
 from continuous_delivery_scripts.spdx_report.spdx_summary import _configured_licence_policy
 from continuous_delivery_scripts.utils.configuration import configuration, ConfigurationVariable
 from continuous_delivery_scripts.utils.logging import log_exception, set_log_level
@@ -90,15 +94,22 @@ def main() -> int:
         action="store_true",
         help="Consult ScanCode LicenseDB for unclassified licences or missing assessment rules.",
     )
+    parser.add_argument(
+        "--skip-dependency-download",
+        action="store_true",
+        help="Skip automatic dependency downloads before licence checks and SPDX dependency analysis.",
+    )
     parser.add_argument("-v", "--verbose", action="count", default=0, help="Increase logging verbosity.")
     args = parser.parse_args()
     set_log_level(args.verbose)
 
     try:
+        if has_single_project_licence_identifier():
+            ensure_project_licence_file_conforms(create_if_missing=False)
         plugin = get_language_specifics()
         if not plugin.can_get_project_metadata():
             raise ValueError("The selected language plugin cannot provide metadata for licence compliance checks.")
-        project = plugin.get_current_spdx_project()
+        project = plugin.get_current_spdx_project(skip_dependency_download=args.skip_dependency_download)
         if project is None:
             raise ValueError("The selected language plugin did not return a project for licence compliance checks.")
         if args.lookup_scancode:

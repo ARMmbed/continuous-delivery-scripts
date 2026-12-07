@@ -12,38 +12,95 @@ import re
 import shutil
 import sys
 from pathlib import Path
+from urllib.parse import SplitResult, urlsplit
 
 import markdown
 
 from continuous_delivery_scripts.language_specifics import get_language_specifics
 from continuous_delivery_scripts.utils.configuration import configuration, ConfigurationVariable
+from continuous_delivery_scripts.utils.documentation_discovery import (
+    documentation_site_url,
+    publish_discovery_files,
+    structured_data_script,
+)
+from continuous_delivery_scripts.utils.documentation_templates import documentation_templates
 from continuous_delivery_scripts.utils.logging import log_exception
 
 logger = logging.getLogger(__name__)
 
 
-def _html_guide_link(match: re.Match[str]) -> str:
-    """Link to the rendered HTML page instead of its Markdown source."""
-    return f'href="{match.group(1)}.html{match.group(2) or ""}"'
+def _guide_html_path(source: Path, guide_sources: Path) -> Path:
+    """Map a guide source file to its published HTML path beneath the guide output."""
+    return source.relative_to(guide_sources).with_suffix(".html")
 
 
-def _html_page(title: str, description: str, body: str, nav_prefix: str = "..", has_api_index: bool = True) -> str:
+def _guide_sort_key(source: Path, guide_sources: Path) -> tuple[bool, str]:
+    """Keep the top-level index first and sort the rest by relative path."""
+    relative = source.relative_to(guide_sources)
+    return relative != Path("index.md"), relative.as_posix()
+
+
+def _rewrite_guide_link_target(parts: SplitResult, source: Path, guide_sources: Path) -> str | None:
+    """Rewrite only relative Markdown links that point to published guides."""
+    if (
+        parts.scheme
+        or parts.netloc
+        or not parts.path
+        or parts.path.startswith("/")
+        or not parts.path.lower().endswith(".md")
+    ):
+        return None
+    target = (source.parent / Path(parts.path)).resolve()
+    root = guide_sources.resolve()
+    if not target.is_file() or not target.is_relative_to(root):
+        return None
+    return parts._replace(path=f"{parts.path[:-3]}.html").geturl()
+
+
+def _rewrite_rendered_guide_links(body: str, source: Path, guide_sources: Path) -> str:
+    """Retarget rendered guide links to the published HTML pages."""
+
+    def replace(match: re.Match[str]) -> str:
+        href = match.group(1)
+        rewritten = _rewrite_guide_link_target(urlsplit(href), source, guide_sources)
+        if rewritten is None:
+            return match.group(0)
+        return f'href="{escape(rewritten, quote=True)}"'
+
+    return re.sub(r'href="([^"]+)"', replace, body)
+
+
+def _guide_navigation_prefix(guide_folder: Path, relative_html_path: Path) -> str:
+    """Build the route from a guide page back to the documentation root."""
+    return "/".join(".." for _ in (guide_folder / relative_html_path.parent).parts)
+
+
+def _html_page(
+    title: str,
+    description: str,
+    body: str,
+    nav_prefix: str = "..",
+    has_api_index: bool = True,
+    page_url: str | None = None,
+    schema_type: str = "TechArticle",
+) -> str:
     """Wrap a task guide in a standalone, readable HTML page."""
-    api_link = f' · <a href="{nav_prefix}/api.html">API reference</a>' if has_api_index else ""
-    return (
-        '<!doctype html>\n<html lang="en"><head><meta charset="utf-8">'
-        '<meta name="viewport" content="width=device-width, initial-scale=1">'
-        f'<title>{escape(title)}</title><meta name="description" content="{escape(description, quote=True)}">'
-        "<style>body{font:1.1rem/1.6 system-ui,sans-serif;max-width:76ch;margin:2rem auto;padding:0 1rem}"
-        "a{color:#075985}pre{overflow:auto;background:#f3f4f6;padding:1rem}code{overflow-wrap:anywhere}"
-        "nav{border-bottom:1px solid #ccc;padding-bottom:1rem}li{margin:.4rem 0}</style>"
-        f'</head><body><nav><a href="{nav_prefix}/index.html">Overview</a>{api_link}</nav>'
-        f"<main>{body}</main></body></html>\n"
+    return str(
+        documentation_templates()
+        .get_template("documentation_page.html.jinja2")
+        .render(
+            title=title,
+            description=description,
+            body=body,
+            nav_prefix=nav_prefix,
+            has_api_index=has_api_index,
+            structured_data=structured_data_script(title, description, page_url, schema_type) if page_url else None,
+        )
     )
 
 
-def _preserve_api_navigation(output_directory: Path, guide_output: Path) -> None:
-    """Keep links to the original API index working after it becomes api.html."""
+def _update_api_navigation(output_directory: Path, guide_output: Path) -> None:
+    """Preserve API index links and provide a route back to task guides."""
     original_index = output_directory / "index.html"
     if not original_index.is_file():
         return
@@ -62,6 +119,27 @@ def _preserve_api_navigation(output_directory: Path, guide_output: Path) -> None
 
         contents = page.read_text(encoding="utf8")
         updated = re.sub(r'href="((?:\.\./|\./)*index\.html(?:#[^"]*)?)"', retarget, contents)
+        guide_href = (
+            "../" * len(page.parent.relative_to(output_directory).parts)
+            + (guide_output.relative_to(output_directory) / "index.html").as_posix()
+        )
+        guide_link = f'<a href="{escape(guide_href, quote=True)}">Task guides</a>'
+        if re.search(r"<nav\b[^>]*>", updated, flags=re.IGNORECASE):
+            updated = re.sub(
+                r"(<nav\b[^>]*>)",
+                lambda match: f"{match.group(1)}{guide_link} · ",
+                updated,
+                count=1,
+                flags=re.IGNORECASE,
+            )
+        else:
+            updated = re.sub(
+                r"(<body\b[^>]*>)",
+                lambda match: f"{match.group(1)}<nav>{guide_link}</nav>",
+                updated,
+                count=1,
+                flags=re.IGNORECASE,
+            )
         if updated != contents:
             page.write_text(updated, encoding="utf8")
 
@@ -90,55 +168,87 @@ def _guide_settings() -> tuple[Path, Path, Path, str] | None:
     return project_root, guide_sources, guide_folder, project_name
 
 
-def _render_guide(source: Path, destination: Path, project_name: str, nav_prefix: str, has_api_index: bool) -> str:
+def _render_guide(
+    source: Path,
+    destination: Path,
+    guide_sources: Path,
+    guide_folder: Path,
+    project_name: str,
+    has_api_index: bool,
+    page_url: str | None,
+) -> str:
     """Render one Markdown guide to an HTML page and return its title."""
     text = source.read_text(encoding="utf8")
     title = next((line[2:].strip() for line in text.splitlines() if line.startswith("# ")), source.stem)
     body: str = markdown.markdown(text, extensions=["fenced_code", "tables"])
-    body = re.sub(r'href="([a-z0-9-]+)\.md(#[^"]*)?"', _html_guide_link, body)
+    body = _rewrite_rendered_guide_links(body, source, guide_sources)
     description = f"{title} — {project_name}."
-    destination.write_text(_html_page(title, description, body, nav_prefix, has_api_index), encoding="utf8")
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    destination.write_text(
+        _html_page(
+            title,
+            description,
+            body,
+            _guide_navigation_prefix(guide_folder, _guide_html_path(source, guide_sources)),
+            has_api_index,
+            page_url,
+        ),
+        encoding="utf8",
+    )
     return title
 
 
 def _render_guides(
     guide_sources: Path, guide_output: Path, guide_folder: Path, project_name: str, has_api_index: bool
-) -> list[str]:
+) -> list[tuple[str, str]]:
     """Render all guides and return links for the documentation landing page."""
     guide_output.mkdir(parents=True, exist_ok=True)
-    navigation_prefix = "/".join(".." for _ in guide_folder.parts)
+    site_url = documentation_site_url()
     links = []
-    for source in sorted(guide_sources.glob("*.md")):
+    for source in sorted(guide_sources.rglob("*.md"), key=lambda path: _guide_sort_key(path, guide_sources)):
+        relative_html_path = _guide_html_path(source, guide_sources)
+        page_url = f"{site_url}{(guide_folder / relative_html_path).as_posix()}" if site_url else None
         title = _render_guide(
-            source, guide_output / f"{source.stem}.html", project_name, navigation_prefix, has_api_index
+            source,
+            guide_output / relative_html_path,
+            guide_sources,
+            guide_folder,
+            project_name,
+            has_api_index,
+            page_url,
         )
-        if source.stem != "index":
-            links.append(
-                f'<li><a href="{escape(guide_folder.as_posix())}/{escape(source.stem)}.html">{escape(title)}</a></li>'
-            )
+        if source.relative_to(guide_sources) != Path("index.md"):
+            links.append((title, relative_html_path.as_posix()))
     return links
 
 
 def _write_guide_index(
-    output_directory: Path, project_name: str, guide_folder: Path, has_api_index: bool, links: list[str]
+    output_directory: Path, project_name: str, guide_folder: Path, has_api_index: bool, links: list[tuple[str, str]]
 ) -> None:
     """Write the project-specific landing page for the published guides."""
-    guide_prefix = guide_folder.as_posix()
     licence = configuration.get_value_or_default(ConfigurationVariable.FILE_LICENCE_IDENTIFIER, None)
-    licence_details = f"<p>Project licence: {escape(str(licence))}</p>" if licence else ""
     overview = (
-        f"<h1>{escape(project_name)}</h1>"
-        f"<p>Task guides for {escape(project_name)}, with setup, examples and project workflows.</p>"
-        + licence_details
-        + f'<p><a href="{escape(guide_prefix)}/index.html">All task guides</a>'
-        + (' · <a href="api.html">API reference</a>' if has_api_index else "")
-        + "</p><ul>"
-        + "".join(links)
-        + "</ul>"
+        documentation_templates()
+        .get_template("documentation_landing.html.jinja2")
+        .render(
+            project_name=project_name,
+            guide_folder=guide_folder.as_posix(),
+            licence=licence,
+            has_api_index=has_api_index,
+            links=links,
+        )
     )
     site_description = f"Task guides{' and API reference' if has_api_index else ''} for {project_name}."
     (output_directory / "index.html").write_text(
-        _html_page(f"{project_name} documentation", site_description, overview, ".", has_api_index),
+        _html_page(
+            f"{project_name} documentation",
+            site_description,
+            overview,
+            ".",
+            has_api_index,
+            documentation_site_url(),
+            "WebSite",
+        ),
         encoding="utf8",
     )
 
@@ -152,11 +262,8 @@ def _publish_project_guides(output_directory: Path) -> None:
     guide_output = output_directory / guide_folder
     has_api_index = (output_directory / "index.html").is_file()
     links = _render_guides(guide_sources, guide_output, guide_folder, project_name, has_api_index)
-    _preserve_api_navigation(output_directory, guide_output)
+    _update_api_navigation(output_directory, guide_output)
     _write_guide_index(output_directory, project_name, guide_folder, has_api_index, links)
-    agent_index = project_root / "llms.txt"
-    if agent_index.is_file():
-        shutil.copyfile(agent_index, output_directory / "llms.txt")
 
 
 def _clear_previous_docs(output_directory: Path) -> None:
@@ -171,6 +278,21 @@ def generate_documentation(output_directory: Path, module_to_document: str) -> N
     os.makedirs(str(output_directory), exist_ok=True)
     get_language_specifics().generate_code_documentation(output_directory, module_to_document)
     _publish_project_guides(output_directory)
+    root = configuration.get_value_or_default(ConfigurationVariable.PROJECT_ROOT, None)
+    if root:
+        settings = _guide_settings()
+        publish_discovery_files(
+            output_directory,
+            Path(root),
+            settings[1] if settings else None,
+            settings[2] if settings else None,
+            (
+                settings[3]
+                if settings
+                else str(configuration.get_value_or_default(ConfigurationVariable.PROJECT_NAME, Path(root).name))
+            ),
+            module_to_document,
+        )
 
 
 def generate_docs(output_directory: Path, module: str) -> int:

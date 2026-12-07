@@ -3,10 +3,7 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 import json
-from importlib.util import find_spec
 from unittest import TestCase
-from unittest import skipUnless
-
 from unittest.mock import Mock, PropertyMock, patch
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -15,11 +12,68 @@ from continuous_delivery_scripts.spdx_report.spdx_project import SpdxProject
 from continuous_delivery_scripts.utils.package_helpers import ProjectMetadata, PackageMetadata
 from continuous_delivery_scripts.utils.noop.package_helpers import NoOpProjectMetadataFetcher
 from continuous_delivery_scripts.utils.configuration import configuration, ConfigurationVariable
-from continuous_delivery_scripts.utils.hash_helpers import generate_uuid_based_on_str
+from continuous_delivery_scripts.utils.hash_helpers import determine_sha1_hash_of_file, generate_uuid_based_on_str
+from spdx_tools.spdx.parser.parse_anything import parse_file
+from spdx_tools.spdx.model.relationship import RelationshipType
+from spdx_tools.spdx.model.spdx_no_assertion import SpdxNoAssertion
+from spdx_tools.spdx.validation.document_validator import validate_full_spdx_document
 
 
 class TestSpdxFile(TestCase):
-    @skipUnless(find_spec("spdx") and find_spec("pkg_resources"), "Legacy SPDX writer is required")
+    def test_tag_value_reports_parse_and_validate_with_dependency_and_source_file(self):
+        metadata = ProjectMetadata("example")
+        metadata.project_metadata = PackageMetadata(
+            {"Name": "example", "Version": "1.0", "License-Expression": "MIT", "Author": "Contributor"}
+        )
+        metadata.add_dependency_metadata(PackageMetadata({"Name": "dependency", "Version": "2.0"}))
+
+        parser = Mock()
+        parser.project_metadata = metadata
+        get_value = configuration.get_value
+
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            source_dir = root / "source"
+            source_dir.mkdir()
+            (source_dir / "main.py").write_text("# SPDX-License-Identifier: MIT\n", encoding="utf8")
+            config = root / "pyproject.toml"
+            config.write_text(
+                '[spdx]\nCreatorWebsite = "example.org"\nPathToSpdx = "spdx"\nUUID = "test"\n', encoding="utf8"
+            )
+            overrides = {
+                ConfigurationVariable.PROJECT_ROOT: root,
+                ConfigurationVariable.PROJECT_CONFIG: config,
+                ConfigurationVariable.SOURCE_DIR: "source",
+                ConfigurationVariable.PROJECT_UUID: "test",
+            }
+            with patch.object(configuration, "get_value", side_effect=lambda key: overrides.get(key, get_value(key))):
+                SpdxProject(parser).generate_tag_value_files(root)
+
+            main_path = root / "example.spdx"
+            dependency_path = root / "dependency.spdx"
+            main = parse_file(str(main_path))
+            dependency = parse_file(str(dependency_path))
+
+            self.assertEqual(validate_full_spdx_document(main), [])
+            self.assertEqual(validate_full_spdx_document(dependency), [])
+            self.assertEqual(len(main.files), 1)
+            self.assertEqual(main.files[0].name, "./source/main.py")
+            self.assertEqual(len(main.creation_info.external_document_refs), 1)
+            reference = main.creation_info.external_document_refs[0]
+            self.assertEqual(reference.document_ref_id, "DocumentRef-dependency-2.0")
+            self.assertEqual(reference.checksum.value, determine_sha1_hash_of_file(dependency_path))
+            self.assertEqual(len(dependency.files), 0)
+            self.assertFalse(dependency.packages[0].files_analyzed)
+            self.assertIsInstance(dependency.packages[0].license_declared, SpdxNoAssertion)
+            self.assertEqual(
+                {relationship.relationship_type for relationship in main.relationships},
+                {RelationshipType.DESCRIBES, RelationshipType.CONTAINS, RelationshipType.DEPENDS_ON},
+            )
+            self.assertIn(
+                f"{reference.document_ref_id}:{dependency.packages[0].spdx_id}",
+                [relationship.related_spdx_element_id for relationship in main.relationships],
+            )
+
     def test_proprietary_project_and_file_generate_referenced_licence(self):
         metadata = ProjectMetadata("example")
         metadata.project_metadata = PackageMetadata(
@@ -210,12 +264,48 @@ class TestSpdxFile(TestCase):
             self.assertEqual(html.count('href="third_party_IP_report.html"'), 1)
             self.assertLess(html.index("third-party-ip-report"), html.index("</main>"))
             report = Path(output_dir, "third_party_IP_report.html").read_text(encoding="utf8")
-            self.assertIn("<p>The project is licensed under the <strong>MIT</strong> licence.</p>", report)
+            expected_licence_link = (
+                "<p>The project is licensed under the "
+                '<a href="https://github.com/ARMmbed/continuous-delivery-scripts/blob/main/LICENSE">'
+                "<strong>MIT</strong></a> licence.</p>"
+            )
+            self.assertIn(
+                expected_licence_link,
+                report,
+            )
             self.assertIn("<p>The project and all assessed dependencies meet the configured licence policy, ", report)
             text_report = Path(output_dir, "third_party_IP_report.txt").read_text(encoding="utf8")
             self.assertIn("The project is licensed under the MIT licence.", text_report)
             self.assertIn("Audit gaps highlight missing or uncertain dependency licence information", report)
             self.assertIn("No dependencies were included in this report.", report)
+
+    def test_html_report_links_project_licence_to_repository_file(self):
+        metadata = ProjectMetadata("test_package")
+        metadata.project_metadata = PackageMetadata({"Name": "test_package", "License": "MIT"})
+        parser = Mock()
+        parser.project_metadata = metadata
+        get_value = configuration.get_value
+
+        with TemporaryDirectory() as temporary_root:
+            root = Path(temporary_root)
+            (root / "docs").mkdir()
+            overrides = {
+                ConfigurationVariable.PROJECT_ROOT: root,
+                ConfigurationVariable.LICENCE_FILE_PATH: "legal/LICENSE.txt",
+                ConfigurationVariable.MASTER_BRANCH: "main",
+            }
+            with patch.object(
+                configuration, "get_value", side_effect=lambda key: overrides.get(key, get_value(key))
+            ), patch(
+                "continuous_delivery_scripts.spdx_report.spdx_summary.get_project_remote_url",
+                return_value="https://github.com/acme/example.git",
+            ):
+                SpdxProject(parser).generate_licensing_summary(root / "docs")
+                html = Path(root / "docs" / "third_party_IP_report.html").read_text(encoding="utf8")
+
+        self.assertIn(
+            '<a href="https://github.com/acme/example/blob/main/legal/LICENSE.txt"><strong>MIT</strong></a>', html
+        )
 
     def test_missing_dependency_is_reported_and_can_fail_the_audit(self):
         metadata = ProjectMetadata("test_package")
