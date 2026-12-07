@@ -11,7 +11,6 @@ https://github.com/OpenChain-Project/Curriculum/blob/master/guides/reusing_softw
 import argparse
 import json
 import logging
-import os
 import subprocess
 import sys
 import tempfile
@@ -58,27 +57,10 @@ def add_licence_header(verbose_count: int, src: Path) -> None:
         template_file_path = Path(directory) / "licence.tmpl"
         template_file_path.write_text(template_string, encoding="utf8")
         copyright_config = get_tool_config(template_file_path, src)
-        if special_settings:
-            settings_path = Path(directory) / "licenseheaders.json"
-            _write_licenseheaders_settings(settings_path, special_settings)
-            copyright_config["settings"] = settings_path
+        settings_path = Path(directory) / "licenseheaders.json"
+        _write_licenseheaders_settings(settings_path, special_settings)
+        copyright_config["settings"] = settings_path
         _call_licensehearders(copyright_config, verbose_count)
-    _normalise_markdown_copyright_spacing(src)
-
-
-def _normalise_markdown_copyright_spacing(src: Path) -> None:
-    """Separates a leading Markdown copyright comment from the document body."""
-    for path in src.rglob("*.md"):
-        if not path.is_file() or not os.access(path, os.W_OK):
-            continue
-        content = path.read_bytes()
-        header, closing, body = content.partition(b"-->")
-        if not header.startswith(b"<!--") or b"copyright" not in header.lower() or not closing:
-            continue
-        newline = b"\r\n" if body.startswith(b"\r\n") else b"\n"
-        if not body.startswith(newline) or body == newline or body.startswith(newline * 2):
-            continue
-        path.write_bytes(header + closing + newline + body)
 
 
 def _write_licenseheaders_settings(path: Path, overrides: Dict[str, dict]) -> None:
@@ -88,6 +70,10 @@ def _write_licenseheaders_settings(path: Path, overrides: Dict[str, dict]) -> No
         language: {key: getattr(value, "pattern", value) for key, value in profile.items()}
         for language, profile in TYPE_SETTINGS.items()
     }
+    # Separate the notice from a following heading (Markdownlint MD022).
+    # Repeated runs can accumulate blank lines:
+    # https://github.com/johann-petrak/licenseheaders/issues/87
+    settings["markdown"]["headerEndLine"] = "-->\n\n"
     for file_type, overrides_for_type in overrides.items():
         settings[file_type].update(overrides_for_type)
     path.write_text(json.dumps(settings), encoding="utf8")
