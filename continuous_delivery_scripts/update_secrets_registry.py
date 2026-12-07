@@ -5,11 +5,12 @@
 """Record the project's accepted secret registry using detect-secrets."""
 
 import argparse
+import json
 import logging
 import re
 import subprocess
 import sys
-from pathlib import Path
+from pathlib import Path, PurePath
 from typing import List, Optional
 
 from continuous_delivery_scripts.language_specifics import get_language_specifics
@@ -64,7 +65,15 @@ def update_secrets_registry(output_file: Optional[Path] = None) -> Path:
         cwd=str(project_root),
         encoding="utf8",
     )
-    baseline_file.write_text(baseline_contents, encoding="utf8")
+    baseline = json.loads(baseline_contents)
+    results = {}
+    for filename, findings in baseline["results"].items():
+        for finding in findings:
+            finding["filename"] = PurePath(finding["filename"]).as_posix()
+        results[PurePath(filename).as_posix()] = findings
+    # Sort after converting paths so Windows and POSIX use the same key order.
+    baseline["results"] = dict(sorted(results.items()))
+    baseline_file.write_text(json.dumps(baseline, indent=2) + "\n", encoding="utf8", newline="\n")
     return baseline_file
 
 
