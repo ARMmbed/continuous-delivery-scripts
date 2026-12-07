@@ -9,21 +9,26 @@ https://github.com/OpenChain-Project/Curriculum/blob/master/guides/reusing_softw
 """
 
 import argparse
+import json
 import logging
 import subprocess
 import sys
 import tempfile
 from datetime import datetime
+from pathlib import Path
+from typing import Dict
+
+from licenseheaders import TYPE_SETTINGS
+
 from continuous_delivery_scripts.utils.configuration import configuration, ConfigurationVariable
 from continuous_delivery_scripts.utils.logging import set_log_level, log_exception
 from continuous_delivery_scripts.utils.python.python_helpers import flatten_dictionary
 from continuous_delivery_scripts.language_specifics import get_language_specifics
-from pathlib import Path
 
 logger = logging.getLogger(__name__)
 
 FILES_TO_IGNORE = ["*.yml", "*.yaml", "SKILL.md", "**/SKILL.md"]
-ADDITIONAL_EXTENSIONS = ["python=.toml", "c=.go"]
+ADDITIONAL_EXTENSIONS = ["python=.toml"]
 
 
 def insert_licence_header(verbose_count: int) -> None:
@@ -43,16 +48,32 @@ def add_licence_header(verbose_count: int, src: Path) -> None:
     """
     # copyright (https://github.com/knipknap/copyright) was first considered but
     # comprises quite a few bugs and does not seem active anymore.
-    if not get_language_specifics().can_add_licence_headers():
+    language = get_language_specifics()
+    if not language.can_add_licence_headers():
         return
-    template_string = get_language_specifics().generate_source_licence_header_template()
-    with tempfile.NamedTemporaryFile(suffix=".tmpl", delete=False) as template_file:
-        template_file_path = Path(template_file.name)
-        logger.debug(f"Creates template file in {str(template_file_path)}")
-        template_file.write(template_string.encode("utf8"))
-        template_file.close()
+    template_string = language.generate_source_licence_header_template()
+    special_settings = language.generate_source_licence_header_special_settings()
+    with tempfile.TemporaryDirectory() as directory:
+        template_file_path = Path(directory) / "licence.tmpl"
+        template_file_path.write_text(template_string, encoding="utf8")
         copyright_config = get_tool_config(template_file_path, src)
+        if special_settings:
+            settings_path = Path(directory) / "licenseheaders.json"
+            _write_licenseheaders_settings(settings_path, special_settings)
+            copyright_config["settings"] = settings_path
         _call_licensehearders(copyright_config, verbose_count)
+
+
+def _write_licenseheaders_settings(path: Path, overrides: Dict[str, dict]) -> None:
+    """Write the built-in licenseheaders profiles with the project's overrides."""
+    # --settings replaces the full profile table, including compiled patterns.
+    settings = {
+        language: {key: getattr(value, "pattern", value) for key, value in profile.items()}
+        for language, profile in TYPE_SETTINGS.items()
+    }
+    for file_type, overrides_for_type in overrides.items():
+        settings[file_type].update(overrides_for_type)
+    path.write_text(json.dumps(settings), encoding="utf8")
 
 
 def _call_licensehearders(config: dict, verbose_count: int) -> None:

@@ -17,6 +17,7 @@ from tempfile import TemporaryDirectory
 from typing import Optional, List, Dict, MutableMapping, Iterator, Set
 
 import semver
+from licenseheaders import TYPE_SETTINGS
 
 from continuous_delivery_scripts.spdx_report.spdx_project import SpdxProject
 from continuous_delivery_scripts.utils.configuration import (
@@ -811,6 +812,14 @@ class Go(BaseLanguage):
     def can_add_licence_headers(self) -> bool:
         """States that licence headers can be added."""
         return True
+
+    def generate_source_licence_header_special_settings(self) -> Dict[str, dict]:
+        """Use line-comment headers so gofmt keeps build constraints below them."""
+        # Reuse proto's output format without losing Go's block-header detection.
+        go_settings = {key: value for key, value in TYPE_SETTINGS["proto"].items() if key.startswith("header")}
+        # Do not consume directives immediately below an existing line header.
+        go_settings["lineCommentStartPattern"] = r"^\s*//(?!\s*(?:go:|\+build\b|Code generated\b))"
+        return {"go": go_settings}
 
     def can_get_project_metadata(self) -> bool:
         """States whether project metadata can be retrieved."""
