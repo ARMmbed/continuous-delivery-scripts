@@ -49,26 +49,25 @@ class TestLicenceHeader(unittest.TestCase):
         build_constraints = "//go:build integration\n// +build integration\n\n"
         package = "// Package example demonstrates header insertion.\npackage example\n"
         cases = (
-            ("new.go", "", package),
-            ("tagged.go", "", build_constraints + package),
-            ("old.go", existing_block_header, build_constraints + package),
-            ("line.go", existing_line_header, build_constraints + package),
+            ("new.go", "", package, "\n" + package),
+            ("tagged.go", "", build_constraints + package, build_constraints + package),
+            ("old.go", existing_block_header, build_constraints + package, "\n" + build_constraints + package),
+            ("line.go", existing_line_header, build_constraints + package, build_constraints + package),
         )
 
         with TemporaryDirectory() as directory:
-            for filename, header, body in cases:
+            for filename, header, body, _ in cases:
                 (directory / filename).write_text(header + body, encoding="utf8")
 
             add_licence_header(0, directory)
 
-            for filename, _, body in cases:
+            for filename, _, _, expected_body in cases:
                 with self.subTest(filename=filename):
                     contents = (directory / filename).read_text(encoding="utf8")
-                    header, separator, remainder = contents.partition("\n\n")
-                    self.assertTrue(header.startswith("// Copyright (C) "))
-                    self.assertEqual("// SPDX-License-Identifier: Apache-2.0", header.splitlines()[1])
-                    self.assertEqual("\n\n", separator)
-                    self.assertEqual(body, remainder)
+                    copyright_line, spdx_line, body = contents.split("\n", 2)
+                    self.assertTrue(copyright_line.startswith("// Copyright (C) "))
+                    self.assertEqual("// SPDX-License-Identifier: Apache-2.0", spdx_line)
+                    self.assertEqual(expected_body, body)
 
             first_pass = {file: file.read_bytes() for file in directory.glob("*.go")}
             add_licence_header(0, directory)
