@@ -16,6 +16,7 @@ import sys
 import tempfile
 from datetime import datetime
 from pathlib import Path
+from typing import Dict
 
 from licenseheaders import TYPE_SETTINGS
 
@@ -47,30 +48,31 @@ def add_licence_header(verbose_count: int, src: Path) -> None:
     """
     # copyright (https://github.com/knipknap/copyright) was first considered but
     # comprises quite a few bugs and does not seem active anymore.
-    if not get_language_specifics().can_add_licence_headers():
+    language = get_language_specifics()
+    if not language.can_add_licence_headers():
         return
-    template_string = get_language_specifics().generate_source_licence_header_template()
+    template_string = language.generate_source_licence_header_template()
+    special_settings = language.generate_source_licence_header_special_settings()
     with tempfile.TemporaryDirectory() as directory:
         template_file_path = Path(directory) / "licence.tmpl"
         template_file_path.write_text(template_string, encoding="utf8")
-        settings_path = Path(directory) / "licenseheaders.json"
-        _write_licenseheaders_settings(settings_path)
         copyright_config = get_tool_config(template_file_path, src)
-        copyright_config["settings"] = settings_path
+        if special_settings:
+            settings_path = Path(directory) / "licenseheaders.json"
+            _write_licenseheaders_settings(settings_path, special_settings)
+            copyright_config["settings"] = settings_path
         _call_licensehearders(copyright_config, verbose_count)
 
 
-def _write_licenseheaders_settings(path: Path) -> None:
-    """Reuse the built-in `proto` formatting for Go without changing header detection for other types."""
-    # --settings replaces the full profile table. The proto=.go alias alone
-    # would also replace Go's block-comment detection and consume adjacent build tags.
+def _write_licenseheaders_settings(path: Path, overrides: Dict[str, dict]) -> None:
+    """Write the built-in licenseheaders profiles with the project's overrides."""
+    # --settings replaces the full profile table, including compiled patterns.
     settings = {
         language: {key: getattr(value, "pattern", value) for key, value in profile.items()}
         for language, profile in TYPE_SETTINGS.items()
     }
-    settings["go"].update({key: value for key, value in settings["proto"].items() if key.startswith("header")})
-    # Protect directives when they immediately follow a line-comment header.
-    settings["go"]["lineCommentStartPattern"] = r"^\s*//(?!\s*(?:go:|\+build\b|Code generated\b))"
+    for file_type, overrides_for_type in overrides.items():
+        settings[file_type].update(overrides_for_type)
     path.write_text(json.dumps(settings), encoding="utf8")
 
 

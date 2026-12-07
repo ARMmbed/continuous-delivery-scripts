@@ -28,7 +28,8 @@ Source-file copyright and SPDX notices are applied or refreshed in the Git
 checkout. For dependency licence reporting instead, see
 [the TPIP guide](third-party-ip-reporting.md).
 
-Go (`.go`) files use `//` for their licence headers.
+In projects configured with the `golang` plugin, `.go` files use `//` for
+their licence headers.
 [`gofmt`'s build-constraint placement](https://go.dev/src/go/printer/gobuild.go#L13)
 moves a `//go:build` directive above a preceding `/* ... */` comment. Line
 comments let the licence remain first and the build directive remain valid

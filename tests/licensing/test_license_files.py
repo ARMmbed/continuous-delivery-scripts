@@ -10,6 +10,7 @@ from datetime import datetime
 
 from continuous_delivery_scripts.license_files import _to_copyright_date_string
 from continuous_delivery_scripts.license_files import add_licence_header, get_tool_config
+from continuous_delivery_scripts.plugins.golang import Go
 from continuous_delivery_scripts.utils.filesystem_helpers import TemporaryDirectory
 from continuous_delivery_scripts.utils.configuration import configuration, ConfigurationVariable
 
@@ -55,7 +56,9 @@ class TestLicenceHeader(unittest.TestCase):
             ("line.go", existing_line_header, build_constraints + package, build_constraints + package),
         )
 
-        with TemporaryDirectory() as directory:
+        with TemporaryDirectory() as directory, patch(
+            "continuous_delivery_scripts.license_files.get_language_specifics", return_value=Go()
+        ):
             for filename, header, body, _ in cases:
                 (directory / filename).write_text(header + body, encoding="utf8")
 
@@ -74,7 +77,9 @@ class TestLicenceHeader(unittest.TestCase):
             self.assertEqual(first_pass, {file: file.read_bytes() for file in directory.glob("*.go")})
 
     def test_c_licence_headers_still_use_block_comments(self):
-        with TemporaryDirectory() as directory:
+        with TemporaryDirectory() as directory, patch(
+            "continuous_delivery_scripts.license_files.get_language_specifics", return_value=Go()
+        ):
             source = directory / "example.c"
             source.write_text("int example;\n", encoding="utf8")
 
