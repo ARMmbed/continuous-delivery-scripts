@@ -65,6 +65,8 @@ def update_secrets_registry(output_file: Optional[Path] = None) -> Path:
         cwd=str(project_root),
         encoding="utf8",
     )
+    # FIXME: Use detect-secrets' POSIX path option once it is available:
+    # https://github.com/Yelp/detect-secrets/issues/1020
     baseline = json.loads(baseline_contents)
     results = {}
     for filename, findings in baseline["results"].items():
