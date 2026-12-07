@@ -9,7 +9,9 @@ https://github.com/OpenChain-Project/Curriculum/blob/master/guides/reusing_softw
 """
 
 import argparse
+import json
 import logging
+import re
 import subprocess
 import sys
 import tempfile
@@ -23,7 +25,29 @@ from pathlib import Path
 logger = logging.getLogger(__name__)
 
 FILES_TO_IGNORE = ["*.yml", "*.yaml", "SKILL.md", "**/SKILL.md"]
-ADDITIONAL_EXTENSIONS = ["python=.toml", "c=.go"]
+ADDITIONAL_EXTENSIONS = ["python=.toml"]
+
+# Go's printer moves build constraints above block comments, but leaves them
+# below line-comment headers: https://go.dev/src/go/printer/gobuild.go#L13
+GO_HEADER_SETTINGS = {
+    "go": {
+        "extensions": [".go"],
+        "keepFirst": None,
+        "blockCommentStartPattern": r"^\s*/\*",
+        "blockCommentEndPattern": r"\*/\s*$",
+        "lineCommentStartPattern": r"^\s*//(?!\s*(?:go:|\+build\b|Code generated\b))",
+        "lineCommentEndPattern": None,
+        "headerStartLine": None,
+        "headerEndLine": None,
+        "headerLinePrefix": "// ",
+        "headerLineSuffix": None,
+    }
+}
+
+GO_HEADER_WITHOUT_SEPARATOR = re.compile(
+    rb"^(?P<header>(?:[ \t]*\r?\n)*// Copyright[^\r\n]*\r?\n"
+    rb"// SPDX-License-Identifier:[^\r\n]*(?P<newline>\r?\n))(?=[ \t]*\S)"
+)
 
 
 def insert_licence_header(verbose_count: int) -> None:
@@ -46,13 +70,31 @@ def add_licence_header(verbose_count: int, src: Path) -> None:
     if not get_language_specifics().can_add_licence_headers():
         return
     template_string = get_language_specifics().generate_source_licence_header_template()
-    with tempfile.NamedTemporaryFile(suffix=".tmpl", delete=False) as template_file:
-        template_file_path = Path(template_file.name)
-        logger.debug(f"Creates template file in {str(template_file_path)}")
-        template_file.write(template_string.encode("utf8"))
-        template_file.close()
+    with tempfile.TemporaryDirectory() as directory:
+        template_file_path = Path(directory) / "licence.tmpl"
+        template_file_path.write_text(template_string, encoding="utf8")
         copyright_config = get_tool_config(template_file_path, src)
-        _call_licensehearders(copyright_config, verbose_count)
+        non_go_config = {
+            **copyright_config,
+            "additional-extensions": ADDITIONAL_EXTENSIONS,
+            "exclude": [*FILES_TO_IGNORE, "*.go"],
+        }
+        _call_licensehearders(non_go_config, verbose_count)
+
+        # --settings replaces the built-in settings, so apply it only to Go.
+        settings_path = Path(directory) / "go-settings.json"
+        settings_path.write_text(json.dumps(GO_HEADER_SETTINGS), encoding="utf8")
+        go_config = dict(copyright_config, settings=settings_path)
+        _call_licensehearders(go_config, verbose_count)
+
+    # Separate the header from build tags and package documentation. The
+    # settings cannot add a blank line only when one is missing.
+    for source in src.rglob("*.go"):
+        if source.suffix == ".go" and source.is_file():
+            contents = source.read_bytes()
+            separated, substitutions = GO_HEADER_WITHOUT_SEPARATOR.subn(rb"\g<header>\g<newline>", contents, count=1)
+            if substitutions:
+                source.write_bytes(separated)
 
 
 def _call_licensehearders(config: dict, verbose_count: int) -> None:
@@ -85,7 +127,6 @@ def get_tool_config(template_file: Path, src: Path) -> dict:
         "projname": configuration.get_value(ConfigurationVariable.PROJECT_NAME),
         "tmpl": str(template_file),
         "years": copyright_dates,
-        "additional-extensions": ADDITIONAL_EXTENSIONS,
         "exclude": FILES_TO_IGNORE,
     }
 

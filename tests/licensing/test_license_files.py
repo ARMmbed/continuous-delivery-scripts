@@ -43,6 +43,46 @@ class TestLicenceHeader(unittest.TestCase):
         self.assertIn("SKILL.md", config["exclude"])
         self.assertIn("**/SKILL.md", config["exclude"])
 
+    def test_go_licence_headers_use_line_comments_and_preserve_build_constraints(self):
+        existing_block_header = "/*\n * Copyright (C) 2020 Example\n * SPDX-License-Identifier: Apache-2.0\n */\n\n"
+        existing_line_header = "// Copyright (C) 2020 Example\n// SPDX-License-Identifier: Apache-2.0\n"
+        build_constraints = "//go:build integration\n// +build integration\n\n"
+        package = "// Package example demonstrates header insertion.\npackage example\n"
+        cases = (
+            ("new.go", "", package),
+            ("tagged.go", "", build_constraints + package),
+            ("old.go", existing_block_header, build_constraints + package),
+            ("line.go", existing_line_header, build_constraints + package),
+        )
+
+        with TemporaryDirectory() as directory:
+            for filename, header, body in cases:
+                (directory / filename).write_text(header + body, encoding="utf8")
+
+            add_licence_header(0, directory)
+
+            for filename, _, body in cases:
+                with self.subTest(filename=filename):
+                    contents = (directory / filename).read_text(encoding="utf8")
+                    header, separator, remainder = contents.partition("\n\n")
+                    self.assertTrue(header.startswith("// Copyright (C) "))
+                    self.assertEqual("// SPDX-License-Identifier: Apache-2.0", header.splitlines()[1])
+                    self.assertEqual("\n\n", separator)
+                    self.assertEqual(body, remainder)
+
+            first_pass = {file: file.read_bytes() for file in directory.glob("*.go")}
+            add_licence_header(0, directory)
+            self.assertEqual(first_pass, {file: file.read_bytes() for file in directory.glob("*.go")})
+
+    def test_c_licence_headers_still_use_block_comments(self):
+        with TemporaryDirectory() as directory:
+            source = directory / "example.c"
+            source.write_text("int example;\n", encoding="utf8")
+
+            add_licence_header(0, directory)
+
+            self.assertTrue(source.read_text(encoding="utf8").startswith("/*\n * Copyright (C) "))
+
     def test_proprietary_header_uses_spdx_licence_reference(self):
         get_value = configuration.get_value
         with TemporaryDirectory() as directory, patch.object(

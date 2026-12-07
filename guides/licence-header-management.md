@@ -28,6 +28,15 @@ Source-file copyright and SPDX notices are applied or refreshed in the Git
 checkout. For dependency licence reporting instead, see
 [the TPIP guide](third-party-ip-reporting.md).
 
+Go (`.go`) files use `//` for their licence headers, with a blank line after
+the header. [`gofmt`'s build-constraint placement](https://go.dev/src/go/printer/gobuild.go#L13)
+moves a `//go:build` directive above a preceding `/* ... */` comment. Line
+comments let the licence remain first and the build directive remain valid
+and formatted. See the [Go build constraints documentation](https://pkg.go.dev/cmd/go#hdr-Build_constraints)
+for the directive's placement rules. The Go-specific
+[`licenseheaders` settings](https://github.com/johann-petrak/licenseheaders/blob/master/default-type-settings.json)
+still recognise existing top-of-file block licence headers so they can be replaced.
+
 ## GitHub Actions example
 
 After checkout and installation:
