@@ -26,8 +26,8 @@ for language-specific templates and support.
 
 A language plugin can override fields in a built-in `licenseheaders` profile
 by implementing `generate_source_licence_header_special_settings()`. Return
-a dictionary keyed by profile name (for example, `go`), with only the
-settings that should change. `cd-license-files` merges those overrides into
+a dictionary keyed by profile name, with only the settings that should
+change. `cd-license-files` merges those overrides into
 the built-in profiles. The default hook returns an empty dictionary and
 uses the tool's defaults. Selecting the plugin with `PROGRAMMING_LANGUAGE`
 applies its overrides automatically.
@@ -37,18 +37,6 @@ applies its overrides automatically.
 Source-file copyright and SPDX notices are applied or refreshed in the Git
 checkout. For dependency licence reporting instead, see
 [the TPIP guide](third-party-ip-reporting.md).
-
-In projects configured with the `golang` plugin, `.go` files use `//` for
-their licence headers.
-[`gofmt`'s build-constraint placement](https://go.dev/src/go/printer/gobuild.go#L13)
-moves a `//go:build` directive above a preceding `/* ... */` comment. Line
-comments let the licence remain first and the build directive remain valid
-and formatted. See the [Go build constraints documentation](https://pkg.go.dev/cmd/go#hdr-Build_constraints)
-for the directive's placement rules. Through the settings hook, the Go plugin
-reuses the output format of the built-in
-[`licenseheaders` `proto` profile](https://github.com/johann-petrak/licenseheaders/blob/master/licenseheaders.py)
-while still recognising existing top-of-file block licence headers so they
-can be replaced.
 
 ## GitHub Actions example
 

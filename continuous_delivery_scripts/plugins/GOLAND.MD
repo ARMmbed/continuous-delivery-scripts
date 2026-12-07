@@ -45,8 +45,11 @@ files. The Go plugin writes the header with `//` comments and converts
 existing block licence headers at the top of the file. This keeps the header
 above `//go:build`: [`gofmt` moves build constraints](https://go.dev/src/go/printer/gobuild.go#L13)
 above a preceding `/* ... */` comment, but leaves them below line comments.
+See the [Go build constraints documentation](https://pkg.go.dev/cmd/go#hdr-Build_constraints)
+for the directive's placement rules.
 
-The plugin reuses the output format from the built-in
+Through `generate_source_licence_header_special_settings()`, the plugin reuses
+the output format from the built-in
 [`licenseheaders` `proto` profile](https://github.com/johann-petrak/licenseheaders/blob/master/licenseheaders.py).
 See the [licence-header guide](../../guides/licence-header-management.md) for
 project configuration and CI usage.
