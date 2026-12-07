@@ -38,6 +38,22 @@ a package import path or an explicit Go package pattern also works.
 Run `cd-generate-docs` to build the API pages alongside optional task guides;
 see [the documentation guide](../../guides/generating-code-documentation.md).
 
+## Source licence headers
+
+Run `cd-license-files` to add or update copyright and SPDX headers in `.go`
+files. The Go plugin writes the header with `//` comments and converts
+existing block licence headers at the top of the file. This keeps the header
+above `//go:build`: [`gofmt` moves build constraints](https://go.dev/src/go/printer/gobuild.go#L13)
+above a preceding `/* ... */` comment, but leaves them below line comments.
+See the [Go build constraints documentation](https://pkg.go.dev/cmd/go#hdr-Build_constraints)
+for the directive's placement rules.
+
+Through `generate_source_licence_header_special_settings()`, the plugin reuses
+the output format from the built-in
+[`licenseheaders` `proto` profile](https://github.com/johann-petrak/licenseheaders/blob/master/licenseheaders.py).
+See the [licence-header guide](../../guides/licence-header-management.md) for
+project configuration and CI usage.
+
 ## SPDX and third-party IP reporting
 
 The Go plugin uses [go-licenses v2](https://github.com/google/go-licenses) to

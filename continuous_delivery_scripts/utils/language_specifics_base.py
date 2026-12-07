@@ -67,6 +67,10 @@ class BaseLanguage(ABC):
         """Generates the template of the licence header which is put at the top of source files."""
         return _generate_generic_licence_header_template()
 
+    def generate_source_licence_header_special_settings(self) -> Dict[str, dict]:
+        """Returns overrides for built-in licenseheaders profiles, keyed by file type."""
+        return {}
+
     def can_add_licence_headers(self) -> bool:
         """States whether licence headers can be added."""
         return False
