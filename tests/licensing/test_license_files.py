@@ -2,20 +2,81 @@
 # Copyright (C) 2020-2026 Arm Limited or its affiliates and Contributors. All rights reserved.
 # SPDX-License-Identifier: Apache-2.0
 #
+import os
+import stat
 import unittest
 from pathlib import Path
 from unittest.mock import patch
 
 from datetime import datetime
 
-from continuous_delivery_scripts.license_files import _to_copyright_date_string
-from continuous_delivery_scripts.license_files import add_licence_header, get_tool_config
+from continuous_delivery_scripts.license_files import (
+    _to_copyright_date_string,
+    add_licence_header,
+    get_tool_config,
+)
 from continuous_delivery_scripts.plugins.golang import Go
 from continuous_delivery_scripts.utils.filesystem_helpers import TemporaryDirectory
 from continuous_delivery_scripts.utils.configuration import configuration, ConfigurationVariable
 
 
 class TestLicenceHeader(unittest.TestCase):
+    def test_markdown_header_insertion_skips_directories(self):
+        with TemporaryDirectory() as directory:
+            markdown_directory = directory / "directory.md"
+            markdown_directory.mkdir()
+            source = markdown_directory / "README.md"
+            source.write_text("# Heading\n", encoding="utf8")
+
+            add_licence_header(0, directory)
+
+            self.assertTrue(markdown_directory.is_dir())
+            self.assertTrue(source.read_text(encoding="utf8").endswith("-->\n\n# Heading\n"))
+
+    def test_markdown_header_insertion_skips_unwritable_files(self):
+        with TemporaryDirectory() as directory:
+            source = directory / "README.md"
+            content = b"<!-- Copyright -->\n# Heading\n"
+            source.write_bytes(content)
+
+            permissions = stat.S_IMODE(source.stat().st_mode)
+            source.chmod(permissions & ~(stat.S_IWUSR | stat.S_IWGRP | stat.S_IWOTH))
+            try:
+                if os.access(source, os.W_OK):
+                    self.skipTest("Current user can write to read-only files")
+                add_licence_header(0, directory)
+            finally:
+                source.chmod(permissions)
+
+            self.assertEqual(content, source.read_bytes())
+
+    def test_markdown_copyright_spacing_after_header_insertion(self):
+        notice = b"<!--\nCopyright (C) 2020 Arm Limited\nSPDX-License-Identifier: Apache-2.0\n-->\n"
+        for newline in (b"\n", b"\r\n"):
+            for header in (b"", notice):
+                with self.subTest(newline=newline, header=header), TemporaryDirectory() as directory:
+                    source = directory / "README.md"
+                    body = b"# Heading\n\nText with trailing spaces.  \n<!-- Copyright in body -->\nUnchanged."
+                    source.write_bytes((header + body).replace(b"\n", newline))
+
+                    add_licence_header(0, directory)
+                    content = source.read_bytes()
+                    header, closing, remainder = content.partition(b"-->")
+                    self.assertIn(b"Copyright (C)", header)
+                    self.assertIn(b"SPDX-License-Identifier: Apache-2.0", header)
+                    self.assertEqual(b"-->", closing)
+                    # licenseheaders rewrites files using the platform's line endings.
+                    self.assertEqual((b"\n\n" + body).replace(b"\n", os.linesep.encode()), remainder)
+
+    def test_html_licence_headers_keep_the_existing_spacing(self):
+        with TemporaryDirectory() as directory:
+            source = directory / "example.html"
+            source.write_text("<p>Not Markdown</p>\n", encoding="utf8")
+
+            add_licence_header(0, directory)
+
+            self.assertTrue(source.read_text(encoding="utf8").endswith("-->\n<p>Not Markdown</p>\n"))
+
     def test_skill_markdown_files_are_excluded_from_licence_header_insertion(self):
         with TemporaryDirectory() as directory:
             skill_file = directory / "nested" / "SKILL.md"
@@ -86,6 +147,16 @@ class TestLicenceHeader(unittest.TestCase):
             add_licence_header(0, directory)
 
             self.assertTrue(source.read_text(encoding="utf8").startswith("/*\n * Copyright (C) "))
+
+    def test_skill_markdown_with_copyright_is_excluded_from_licence_header_insertion(self):
+        with TemporaryDirectory() as directory:
+            source = directory / "SKILL.md"
+            contents = b"<!-- Copyright -->\n# Heading\n"
+            source.write_bytes(contents)
+
+            add_licence_header(0, directory)
+
+            self.assertEqual(contents, source.read_bytes())
 
     def test_proprietary_header_uses_spdx_licence_reference(self):
         get_value = configuration.get_value

@@ -57,10 +57,9 @@ def add_licence_header(verbose_count: int, src: Path) -> None:
         template_file_path = Path(directory) / "licence.tmpl"
         template_file_path.write_text(template_string, encoding="utf8")
         copyright_config = get_tool_config(template_file_path, src)
-        if special_settings:
-            settings_path = Path(directory) / "licenseheaders.json"
-            _write_licenseheaders_settings(settings_path, special_settings)
-            copyright_config["settings"] = settings_path
+        settings_path = Path(directory) / "licenseheaders.json"
+        _write_licenseheaders_settings(settings_path, special_settings)
+        copyright_config["settings"] = settings_path
         _call_licensehearders(copyright_config, verbose_count)
 
 
@@ -71,6 +70,10 @@ def _write_licenseheaders_settings(path: Path, overrides: Dict[str, dict]) -> No
         language: {key: getattr(value, "pattern", value) for key, value in profile.items()}
         for language, profile in TYPE_SETTINGS.items()
     }
+    # Separate the notice from a following heading (Markdownlint MD022).
+    # Repeated runs can accumulate blank lines:
+    # https://github.com/johann-petrak/licenseheaders/issues/87
+    settings["markdown"]["headerEndLine"] = "-->\n\n"
     for file_type, overrides_for_type in overrides.items():
         settings[file_type].update(overrides_for_type)
     path.write_text(json.dumps(settings), encoding="utf8")
