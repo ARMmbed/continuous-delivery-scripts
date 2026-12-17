@@ -10,6 +10,7 @@ Copyright (C) 2020-2026 Arm Limited or its affiliates and Contributors. All righ
 SPDX-License-Identifier: Apache-2.0
 -->
 
+
 Use these guides to choose a command for a delivery task. All commands read
 the shared project delivery definition from `[ProjectConfig]` in
 `pyproject.toml`, regardless of language or CI system. Language plugins select
@@ -61,6 +62,7 @@ the [plugin guide index](https://armmbed.github.io/continuous-delivery-scripts/g
 Copyright (C) 2020-2026 Arm Limited or its affiliates and Contributors. All rights reserved.
 SPDX-License-Identifier: Apache-2.0
 -->
+
 
 ### What this assessment does
 
@@ -347,6 +349,7 @@ Copyright (C) 2020-2026 Arm Limited or its affiliates and Contributors. All righ
 SPDX-License-Identifier: Apache-2.0
 -->
 
+
 ### Problem and when to use it
 
 Use `cd-tag-and-release` to orchestrate a configured release instead of
@@ -406,6 +409,7 @@ Copyright (C) 2020-2026 Arm Limited or its affiliates and Contributors. All righ
 SPDX-License-Identifier: Apache-2.0
 -->
 
+
 ### Problem and when to use it
 
 Passwords, API tokens and other credentials can be committed to Git by
@@ -456,6 +460,7 @@ for an example of a separate secrets check.
 Copyright (C) 2020-2026 Arm Limited or its affiliates and Contributors. All rights reserved.
 SPDX-License-Identifier: Apache-2.0
 -->
+
 
 ### Problem and when to use it
 
@@ -528,6 +533,7 @@ top-level project licence workflow.
 Copyright (C) 2020-2026 Arm Limited or its affiliates and Contributors. All rights reserved.
 SPDX-License-Identifier: Apache-2.0
 -->
+
 
 ### Problem and when to use it
 
@@ -615,6 +621,7 @@ Copyright (C) 2020-2026 Arm Limited or its affiliates and Contributors. All righ
 SPDX-License-Identifier: Apache-2.0
 -->
 
+
 ### Problem and when to use it
 
 Use `cd-check-project-config` when you want to validate the CDS-specific
@@ -658,6 +665,7 @@ part of the work.
 Copyright (C) 2020-2026 Arm Limited or its affiliates and Contributors. All rights reserved.
 SPDX-License-Identifier: Apache-2.0
 -->
+
 
 ### Problem and when to use it
 
@@ -709,6 +717,7 @@ Copyright (C) 2020-2026 Arm Limited or its affiliates and Contributors. All righ
 SPDX-License-Identifier: Apache-2.0
 -->
 
+
 ### Problem and when to use it
 
 Use `cd-describe-licence-obligations` when you want a quick human-readable
@@ -754,6 +763,7 @@ Related commands:
 Copyright (C) 2020-2026 Arm Limited or its affiliates and Contributors. All rights reserved.
 SPDX-License-Identifier: Apache-2.0
 -->
+
 
 ### Problem and when to use it
 
@@ -819,6 +829,7 @@ for the common reporting interface.
 Copyright (C) 2020-2026 Arm Limited or its affiliates and Contributors. All rights reserved.
 SPDX-License-Identifier: Apache-2.0
 -->
+
 
 ### Problem and when to use it
 
@@ -892,6 +903,7 @@ Related configuration: [`cd-get-config`](https://armmbed.github.io/continuous-de
 Copyright (C) 2020-2026 Arm Limited or its affiliates and Contributors. All rights reserved.
 SPDX-License-Identifier: Apache-2.0
 -->
+
 
 [Go plugin guides](https://armmbed.github.io/continuous-delivery-scripts/guides/plugin-golang.html) · [All plugin guides](https://armmbed.github.io/continuous-delivery-scripts/guides/plugin-guides.html)
 
@@ -1120,6 +1132,7 @@ Copyright (C) 2020-2026 Arm Limited or its affiliates and Contributors. All righ
 SPDX-License-Identifier: Apache-2.0
 -->
 
+
 ### Problem and when to use it
 
 Use `cd-license-files` to add or update licence and copyright notices on
@@ -1187,6 +1200,7 @@ Copyright (C) 2020-2026 Arm Limited or its affiliates and Contributors. All righ
 SPDX-License-Identifier: Apache-2.0
 -->
 
+
 ### Problem and when to use it
 
 Use `cd-generate-news` to turn one-line news fragments into release notes and
@@ -1234,6 +1248,7 @@ Copyright (C) 2020-2026 Arm Limited or its affiliates and Contributors. All righ
 SPDX-License-Identifier: Apache-2.0
 -->
 
+
 Select `PROGRAMMING_LANGUAGE = "basic"` for a project that needs CDS versioning,
 changelog commits and Git tags without language-specific packaging.
 
@@ -1249,6 +1264,7 @@ Copyright (C) 2020-2026 Arm Limited or its affiliates and Contributors. All righ
 SPDX-License-Identifier: Apache-2.0
 -->
 
+
 Select `PROGRAMMING_LANGUAGE = "ci"` for CI configuration projects. The plugin
 uses the shared Git release steps and does not package software.
 
@@ -1262,6 +1278,7 @@ uses the shared Git release steps and does not package software.
 Copyright (C) 2020-2026 Arm Limited or its affiliates and Contributors. All rights reserved.
 SPDX-License-Identifier: Apache-2.0
 -->
+
 
 Select `PROGRAMMING_LANGUAGE = "docker"` for a Docker project. The current
 plugin supports CDS release orchestration; Docker image build and publication
@@ -1278,6 +1295,7 @@ Copyright (C) 2020-2026 Arm Limited or its affiliates and Contributors. All righ
 SPDX-License-Identifier: Apache-2.0
 -->
 
+
 Select `PROGRAMMING_LANGUAGE = "github_actions"` for GitHub Actions workflow
 projects. This plugin extends the CI release steps with GitHub release actions
 and requires the GitHub CLI.
@@ -1292,6 +1310,7 @@ and requires the GitHub CLI.
 Copyright (C) 2020-2026 Arm Limited or its affiliates and Contributors. All rights reserved.
 SPDX-License-Identifier: Apache-2.0
 -->
+
 
 Select `PROGRAMMING_LANGUAGE = "golang"` for a Go project. The plugin uses
 GoReleaser for packaging and supports Go module discovery, documentation and
@@ -1310,6 +1329,7 @@ dependency licence reporting.
 Copyright (C) 2020-2026 Arm Limited or its affiliates and Contributors. All rights reserved.
 SPDX-License-Identifier: Apache-2.0
 -->
+
 
 CDS uses the project's `PROGRAMMING_LANGUAGE` setting to select a plugin.
 Start with the landing page for your plugin, then follow its topic guides:
@@ -1335,6 +1355,7 @@ Copyright (C) 2020-2026 Arm Limited or its affiliates and Contributors. All righ
 SPDX-License-Identifier: Apache-2.0
 -->
 
+
 Select `PROGRAMMING_LANGUAGE = "noop"` when language-specific release or
 documentation actions are not needed. The shared CDS commands remain available.
 
@@ -1348,6 +1369,7 @@ documentation actions are not needed. The shared CDS commands remain available.
 Copyright (C) 2020-2026 Arm Limited or its affiliates and Contributors. All rights reserved.
 SPDX-License-Identifier: Apache-2.0
 -->
+
 
 Select `PROGRAMMING_LANGUAGE = "python"` for Python projects. The plugin uses
 wheel and Twine for package releases, pdoc for API documentation and installed
@@ -1365,6 +1387,7 @@ distribution metadata for dependency licence reporting.
 Copyright (C) 2020-2026 Arm Limited or its affiliates and Contributors. All rights reserved.
 SPDX-License-Identifier: Apache-2.0
 -->
+
 
 ### Problem and when to use it
 
@@ -1405,6 +1428,7 @@ Related command: [`cd-tag-and-release`](https://armmbed.github.io/continuous-del
 Copyright (C) 2020-2026 Arm Limited or its affiliates and Contributors. All rights reserved.
 SPDX-License-Identifier: Apache-2.0
 -->
+
 
 ### Problem and when to use it
 
@@ -1459,6 +1483,7 @@ Copyright (C) 2020-2026 Arm Limited or its affiliates and Contributors. All righ
 SPDX-License-Identifier: Apache-2.0
 -->
 
+
 ### Problem and when to use it
 
 Accidentally committing passwords, API keys or tokens to a Git repository can
@@ -1509,6 +1534,7 @@ Commit the change only after reviewing accepted findings.
 Copyright (C) 2020-2026 Arm Limited or its affiliates and Contributors. All rights reserved.
 SPDX-License-Identifier: Apache-2.0
 -->
+
 
 ### Problem and when to use it
 
@@ -1565,6 +1591,7 @@ Related commands:
 Copyright (C) 2020-2026 Arm Limited or its affiliates and Contributors. All rights reserved.
 SPDX-License-Identifier: Apache-2.0
 -->
+
 
 ### Problem and when to use it
 
@@ -1635,6 +1662,7 @@ and [`cd-license-files`](https://armmbed.github.io/continuous-delivery-scripts/g
 Copyright (C) 2020-2026 Arm Limited or its affiliates and Contributors. All rights reserved.
 SPDX-License-Identifier: Apache-2.0
 -->
+
 
 ### Problem and when to read this
 

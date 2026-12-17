@@ -1,1 +1,0 @@
-Fix `cd-license-files` so added or refreshed licence headers leave XML files well-formed.

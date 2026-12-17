@@ -2,6 +2,8 @@
 Copyright (C) 2020-2026 Arm Limited or its affiliates and Contributors. All rights reserved.
 SPDX-License-Identifier: Apache-2.0
 -->
+
+
 # Changelog
 
 <!--
@@ -16,6 +18,15 @@ beta releases are not included in this history. For a full list of all releases,
 This project was forked from version 1.7.4 of [mbed-tools-ci-scripts](https://github.com/ARMmbed/mbed-tools-ci-scripts)
 
 [//]: # (begin_release_notes)
+
+# 4.8.4 (2026-12-17)
+
+## Bugfixes
+
+- Fix `cd-license-files` so added or refreshed licence headers leave XML files well-formed. (#20261217)
+- :bug: Add a blank line after the copyright comment so the following heading has the separation required by Markdownlint MD022 (#20261119120902883151119)
+- Dependency upgrade: codeql-action-4.39.6 (#20261214074208320684818)
+
 
 # 4.8.3 (2026-12-07)
 
