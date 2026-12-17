@@ -70,6 +70,14 @@ def _write_licenseheaders_settings(path: Path, overrides: Dict[str, dict]) -> No
         language: {key: getattr(value, "pattern", value) for key, value in profile.items()}
         for language, profile in TYPE_SETTINGS.items()
     }
+    _apply_licenseheaders_workarounds(settings)
+    for file_type, overrides_for_type in overrides.items():
+        settings[file_type].update(overrides_for_type)
+    path.write_text(json.dumps(settings), encoding="utf8")
+
+
+def _apply_licenseheaders_workarounds(settings: Dict[str, dict]) -> None:
+    """Override upstream profile settings to work around known licence-header issues."""
     # Separate the notice from a following heading (Markdownlint MD022).
     # Repeated runs can accumulate blank lines:
     # https://github.com/johann-petrak/licenseheaders/issues/87
@@ -77,9 +85,6 @@ def _write_licenseheaders_settings(path: Path, overrides: Dict[str, dict]) -> No
     # XML comments cannot contain "--".
     # https://github.com/johann-petrak/licenseheaders/issues/51
     settings["xml"]["headerLinePrefix"] = ""
-    for file_type, overrides_for_type in overrides.items():
-        settings[file_type].update(overrides_for_type)
-    path.write_text(json.dumps(settings), encoding="utf8")
 
 
 def _call_licensehearders(config: dict, verbose_count: int) -> None:
