@@ -14,6 +14,7 @@ from datetime import datetime
 from continuous_delivery_scripts.license_files import (
     _to_copyright_date_string,
     add_licence_header,
+    get_tool_config,
 )
 from continuous_delivery_scripts.plugins.golang import Go
 from continuous_delivery_scripts.utils.filesystem_helpers import TemporaryDirectory
@@ -107,6 +108,12 @@ class TestLicenceHeader(unittest.TestCase):
             add_licence_header(0, directory)
 
             self.assertEqual(contents, skill_file.read_text(encoding="utf8"))
+
+    def test_skill_exclusions_are_independent_of_markdown_wide_exclusion(self):
+        config = get_tool_config(Path("template.tmpl"), Path("src"))
+
+        self.assertIn("SKILL.md", config["exclude"])
+        self.assertIn("**/SKILL.md", config["exclude"])
 
     def test_go_licence_headers_use_line_comments_and_preserve_build_constraints(self):
         existing_block_header = "/*\n * Copyright (C) 2020 Example\n * SPDX-License-Identifier: Apache-2.0\n */\n\n"

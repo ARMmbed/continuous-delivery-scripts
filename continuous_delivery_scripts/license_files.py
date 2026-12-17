@@ -27,9 +27,15 @@ from continuous_delivery_scripts.language_specifics import get_language_specific
 
 logger = logging.getLogger(__name__)
 
-# Repeated licence-header updates add blank lines to Markdown files:
-# https://github.com/johann-petrak/licenseheaders/issues/87
-FILES_TO_IGNORE = ["*.yml", "*.yaml", "*.[mM][dD]"]
+FILES_TO_IGNORE = [
+    "*.yml",
+    "*.yaml",
+    # Skills must preserve their front matter even if Markdown processing is restored.
+    "SKILL.md",
+    "**/SKILL.md",
+    # Repeated updates add blank lines: https://github.com/johann-petrak/licenseheaders/issues/87
+    "*.[mM][dD]",
+]
 ADDITIONAL_EXTENSIONS = ["python=.toml"]
 
 
