@@ -19,6 +19,13 @@ This project was forked from version 1.7.4 of [mbed-tools-ci-scripts](https://gi
 
 [//]: # (begin_release_notes)
 
+# 4.8.5 (2026-12-17)
+
+## Bugfixes
+
+- Skip Markdown files during licence header updates so repeated runs leave their contents unchanged and do not trigger CI loops. (#202612172249)
+
+
 # 4.8.4 (2026-12-17)
 
 ## Bugfixes

@@ -5,12 +5,6 @@
 
 ## Continuous Delivery Scripts: task guides
 
-<!--
-Copyright (C) 2020-2026 Arm Limited or its affiliates and Contributors. All rights reserved.
-SPDX-License-Identifier: Apache-2.0
--->
-
-
 Use these guides to choose a command for a delivery task. All commands read
 the shared project delivery definition from `[ProjectConfig]` in
 `pyproject.toml`, regardless of language or CI system. Language plugins select
@@ -57,12 +51,6 @@ the [plugin guide index](https://armmbed.github.io/continuous-delivery-scripts/g
 
 
 ## Assess dependency licence risks
-
-<!--
-Copyright (C) 2020-2026 Arm Limited or its affiliates and Contributors. All rights reserved.
-SPDX-License-Identifier: Apache-2.0
--->
-
 
 ### What this assessment does
 
@@ -344,12 +332,6 @@ reviewing the results.
 
 ## Automate semantic versioning, Git tags and releases
 
-<!--
-Copyright (C) 2020-2026 Arm Limited or its affiliates and Contributors. All rights reserved.
-SPDX-License-Identifier: Apache-2.0
--->
-
-
 ### Problem and when to use it
 
 Use `cd-tag-and-release` to orchestrate a configured release instead of
@@ -404,12 +386,6 @@ Related commands: [`cd-determine-version`](https://armmbed.github.io/continuous-
 
 ## Check Git-tracked files for new secrets
 
-<!--
-Copyright (C) 2020-2026 Arm Limited or its affiliates and Contributors. All rights reserved.
-SPDX-License-Identifier: Apache-2.0
--->
-
-
 ### Problem and when to use it
 
 Passwords, API tokens and other credentials can be committed to Git by
@@ -455,12 +431,6 @@ for an example of a separate secrets check.
 
 
 ## Check project and dependency licence compliance
-
-<!--
-Copyright (C) 2020-2026 Arm Limited or its affiliates and Contributors. All rights reserved.
-SPDX-License-Identifier: Apache-2.0
--->
-
 
 ### Problem and when to use it
 
@@ -528,12 +498,6 @@ top-level project licence workflow.
 
 
 ## Require a valid news fragment on a branch
-
-<!--
-Copyright (C) 2020-2026 Arm Limited or its affiliates and Contributors. All rights reserved.
-SPDX-License-Identifier: Apache-2.0
--->
-
 
 ### Problem and when to use it
 
@@ -616,12 +580,6 @@ for the branch argument and token configuration.
 
 ## Check CDS project configuration
 
-<!--
-Copyright (C) 2020-2026 Arm Limited or its affiliates and Contributors. All rights reserved.
-SPDX-License-Identifier: Apache-2.0
--->
-
-
 ### Problem and when to use it
 
 Use `cd-check-project-config` when you want to validate the CDS-specific
@@ -660,12 +618,6 @@ part of the work.
 
 
 ## Create a news fragment for a change
-
-<!--
-Copyright (C) 2020-2026 Arm Limited or its affiliates and Contributors. All rights reserved.
-SPDX-License-Identifier: Apache-2.0
--->
-
 
 ### Problem and when to use it
 
@@ -712,12 +664,6 @@ Related command: [`cd-assert-news`](https://armmbed.github.io/continuous-deliver
 
 ## Describe project licence obligations
 
-<!--
-Copyright (C) 2020-2026 Arm Limited or its affiliates and Contributors. All rights reserved.
-SPDX-License-Identifier: Apache-2.0
--->
-
-
 ### Problem and when to use it
 
 Use `cd-describe-licence-obligations` when you want a quick human-readable
@@ -758,12 +704,6 @@ Related commands:
 
 
 ## Generate an SPDX SBOM for a software project
-
-<!--
-Copyright (C) 2020-2026 Arm Limited or its affiliates and Contributors. All rights reserved.
-SPDX-License-Identifier: Apache-2.0
--->
-
 
 ### Problem and when to use it
 
@@ -824,12 +764,6 @@ for the common reporting interface.
 
 
 ## Generate code documentation for a project
-
-<!--
-Copyright (C) 2020-2026 Arm Limited or its affiliates and Contributors. All rights reserved.
-SPDX-License-Identifier: Apache-2.0
--->
-
 
 ### Problem and when to use it
 
@@ -898,12 +832,6 @@ Related configuration: [`cd-get-config`](https://armmbed.github.io/continuous-de
 
 
 ## Go multi-module projects with CDS
-
-<!--
-Copyright (C) 2020-2026 Arm Limited or its affiliates and Contributors. All rights reserved.
-SPDX-License-Identifier: Apache-2.0
--->
-
 
 [Go plugin guides](https://armmbed.github.io/continuous-delivery-scripts/guides/plugin-golang.html) · [All plugin guides](https://armmbed.github.io/continuous-delivery-scripts/guides/plugin-guides.html)
 
@@ -1127,12 +1055,6 @@ Additional reading: [Go module version numbering](https://go.dev/doc/modules/ver
 
 ## Apply copyright and source licence headers
 
-<!--
-Copyright (C) 2020-2026 Arm Limited or its affiliates and Contributors. All rights reserved.
-SPDX-License-Identifier: Apache-2.0
--->
-
-
 ### Problem and when to use it
 
 Use `cd-license-files` to add or update licence and copyright notices on
@@ -1195,12 +1117,6 @@ Related command: [`cd-generate-spdx`](https://armmbed.github.io/continuous-deliv
 
 ## Generate changelogs from news fragments
 
-<!--
-Copyright (C) 2020-2026 Arm Limited or its affiliates and Contributors. All rights reserved.
-SPDX-License-Identifier: Apache-2.0
--->
-
-
 ### Problem and when to use it
 
 Use `cd-generate-news` to turn one-line news fragments into release notes and
@@ -1243,12 +1159,6 @@ and push only with the team's chosen release permissions.
 
 ## Basic plugin guides
 
-<!--
-Copyright (C) 2020-2026 Arm Limited or its affiliates and Contributors. All rights reserved.
-SPDX-License-Identifier: Apache-2.0
--->
-
-
 Select `PROGRAMMING_LANGUAGE = "basic"` for a project that needs CDS versioning,
 changelog commits and Git tags without language-specific packaging.
 
@@ -1259,12 +1169,6 @@ changelog commits and Git tags without language-specific packaging.
 
 ## CI plugin guides
 
-<!--
-Copyright (C) 2020-2026 Arm Limited or its affiliates and Contributors. All rights reserved.
-SPDX-License-Identifier: Apache-2.0
--->
-
-
 Select `PROGRAMMING_LANGUAGE = "ci"` for CI configuration projects. The plugin
 uses the shared Git release steps and does not package software.
 
@@ -1273,12 +1177,6 @@ uses the shared Git release steps and does not package software.
 
 
 ## Docker plugin guides
-
-<!--
-Copyright (C) 2020-2026 Arm Limited or its affiliates and Contributors. All rights reserved.
-SPDX-License-Identifier: Apache-2.0
--->
-
 
 Select `PROGRAMMING_LANGUAGE = "docker"` for a Docker project. The current
 plugin supports CDS release orchestration; Docker image build and publication
@@ -1290,12 +1188,6 @@ are not implemented by this plugin.
 
 ## GitHub Actions plugin guides
 
-<!--
-Copyright (C) 2020-2026 Arm Limited or its affiliates and Contributors. All rights reserved.
-SPDX-License-Identifier: Apache-2.0
--->
-
-
 Select `PROGRAMMING_LANGUAGE = "github_actions"` for GitHub Actions workflow
 projects. This plugin extends the CI release steps with GitHub release actions
 and requires the GitHub CLI.
@@ -1305,12 +1197,6 @@ and requires the GitHub CLI.
 
 
 ## Go plugin guides
-
-<!--
-Copyright (C) 2020-2026 Arm Limited or its affiliates and Contributors. All rights reserved.
-SPDX-License-Identifier: Apache-2.0
--->
-
 
 Select `PROGRAMMING_LANGUAGE = "golang"` for a Go project. The plugin uses
 GoReleaser for packaging and supports Go module discovery, documentation and
@@ -1324,12 +1210,6 @@ dependency licence reporting.
 
 
 ## Language and project plugin guides
-
-<!--
-Copyright (C) 2020-2026 Arm Limited or its affiliates and Contributors. All rights reserved.
-SPDX-License-Identifier: Apache-2.0
--->
-
 
 CDS uses the project's `PROGRAMMING_LANGUAGE` setting to select a plugin.
 Start with the landing page for your plugin, then follow its topic guides:
@@ -1350,12 +1230,6 @@ documentation generator publishes these pages alongside the API reference.
 
 ## No-op plugin guides
 
-<!--
-Copyright (C) 2020-2026 Arm Limited or its affiliates and Contributors. All rights reserved.
-SPDX-License-Identifier: Apache-2.0
--->
-
-
 Select `PROGRAMMING_LANGUAGE = "noop"` when language-specific release or
 documentation actions are not needed. The shared CDS commands remain available.
 
@@ -1364,12 +1238,6 @@ documentation actions are not needed. The shared CDS commands remain available.
 
 
 ## Python plugin guides
-
-<!--
-Copyright (C) 2020-2026 Arm Limited or its affiliates and Contributors. All rights reserved.
-SPDX-License-Identifier: Apache-2.0
--->
-
 
 Select `PROGRAMMING_LANGUAGE = "python"` for Python projects. The plugin uses
 wheel and Twine for package releases, pdoc for API documentation and installed
@@ -1382,12 +1250,6 @@ distribution metadata for dependency licence reporting.
 
 
 ## Preview a semantic release version
-
-<!--
-Copyright (C) 2020-2026 Arm Limited or its affiliates and Contributors. All rights reserved.
-SPDX-License-Identifier: Apache-2.0
--->
-
 
 ### Problem and when to use it
 
@@ -1423,12 +1285,6 @@ Related command: [`cd-tag-and-release`](https://armmbed.github.io/continuous-del
 
 
 ## Read project configuration in scripts and CI
-
-<!--
-Copyright (C) 2020-2026 Arm Limited or its affiliates and Contributors. All rights reserved.
-SPDX-License-Identifier: Apache-2.0
--->
-
 
 ### Problem and when to use it
 
@@ -1478,12 +1334,6 @@ Related command: [`cd-generate-docs`](https://armmbed.github.io/continuous-deliv
 
 ## Record accepted secret-scan findings
 
-<!--
-Copyright (C) 2020-2026 Arm Limited or its affiliates and Contributors. All rights reserved.
-SPDX-License-Identifier: Apache-2.0
--->
-
-
 ### Problem and when to use it
 
 Accidentally committing passwords, API keys or tokens to a Git repository can
@@ -1529,12 +1379,6 @@ Commit the change only after reviewing accepted findings.
 
 
 ## Sync the top-level project licence file
-
-<!--
-Copyright (C) 2020-2026 Arm Limited or its affiliates and Contributors. All rights reserved.
-SPDX-License-Identifier: Apache-2.0
--->
-
 
 ### Problem and when to use it
 
@@ -1586,12 +1430,6 @@ Related commands:
 
 
 ## Generate a third-party IP (TPIP) and licence report
-
-<!--
-Copyright (C) 2020-2026 Arm Limited or its affiliates and Contributors. All rights reserved.
-SPDX-License-Identifier: Apache-2.0
--->
-
 
 ### Problem and when to use it
 
@@ -1657,12 +1495,6 @@ and [`cd-license-files`](https://armmbed.github.io/continuous-delivery-scripts/g
 
 
 ## Why choose Continuous Delivery Scripts?
-
-<!--
-Copyright (C) 2020-2026 Arm Limited or its affiliates and Contributors. All rights reserved.
-SPDX-License-Identifier: Apache-2.0
--->
-
 
 ### Problem and when to read this
 
