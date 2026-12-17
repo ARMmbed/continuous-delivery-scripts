@@ -1,0 +1,1 @@
+Skip Markdown files during licence header updates so repeated runs leave their contents unchanged and do not trigger CI loops.

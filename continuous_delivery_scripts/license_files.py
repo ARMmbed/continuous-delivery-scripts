@@ -27,7 +27,9 @@ from continuous_delivery_scripts.language_specifics import get_language_specific
 
 logger = logging.getLogger(__name__)
 
-FILES_TO_IGNORE = ["*.yml", "*.yaml", "SKILL.md", "**/SKILL.md"]
+# Repeated licence-header updates add blank lines to Markdown files:
+# https://github.com/johann-petrak/licenseheaders/issues/87
+FILES_TO_IGNORE = ["*.yml", "*.yaml", "*.[mM][dD]"]
 ADDITIONAL_EXTENSIONS = ["python=.toml"]
 
 
@@ -78,10 +80,6 @@ def _write_licenseheaders_settings(path: Path, overrides: Dict[str, dict]) -> No
 
 def _apply_licenseheaders_workarounds(settings: Dict[str, dict]) -> None:
     """Override upstream profile settings to work around known licence-header issues."""
-    # Separate the notice from a following heading (Markdownlint MD022).
-    # Repeated runs can accumulate blank lines:
-    # https://github.com/johann-petrak/licenseheaders/issues/87
-    settings["markdown"]["headerEndLine"] = "-->\n\n"
     # XML comments cannot contain "--".
     # https://github.com/johann-petrak/licenseheaders/issues/51
     settings["xml"]["headerLinePrefix"] = ""
