@@ -7,6 +7,7 @@ import stat
 import unittest
 from pathlib import Path
 from unittest.mock import patch
+from xml.etree import ElementTree
 
 from datetime import datetime
 
@@ -76,6 +77,24 @@ class TestLicenceHeader(unittest.TestCase):
             add_licence_header(0, directory)
 
             self.assertTrue(source.read_text(encoding="utf8").endswith("-->\n<p>Not Markdown</p>\n"))
+
+    def test_xml_licence_headers_preserve_well_formed_xml(self):
+        declaration = '<?xml version="1.0"?>\n'
+        malformed_header = "<!--\n-- Copyright (C) 2020 Example\n-- SPDX-License-Identifier: Apache-2.0\n-->\n"
+
+        for header in ("", malformed_header):
+            with self.subTest(header=header), TemporaryDirectory() as directory:
+                source = directory / "example.xml"
+                source.write_text(declaration + header + "<root><item>Example</item></root>\n", encoding="utf8")
+
+                add_licence_header(0, directory)
+                content = source.read_text(encoding="utf8")
+                self.assertTrue(content.startswith(declaration + "<!--\n"))
+                self.assertEqual(1, content.count("SPDX-License-Identifier: Apache-2.0"))
+                self.assertEqual("Example", ElementTree.fromstring(content).findtext("item"))
+
+                add_licence_header(0, directory)
+                self.assertEqual(content, source.read_text(encoding="utf8"))
 
     def test_skill_markdown_files_are_excluded_from_licence_header_insertion(self):
         with TemporaryDirectory() as directory:
