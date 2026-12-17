@@ -74,6 +74,9 @@ def _write_licenseheaders_settings(path: Path, overrides: Dict[str, dict]) -> No
     # Repeated runs can accumulate blank lines:
     # https://github.com/johann-petrak/licenseheaders/issues/87
     settings["markdown"]["headerEndLine"] = "-->\n\n"
+    # XML comments cannot contain "--".
+    # https://github.com/johann-petrak/licenseheaders/issues/51
+    settings["xml"]["headerLinePrefix"] = ""
     for file_type, overrides_for_type in overrides.items():
         settings[file_type].update(overrides_for_type)
     path.write_text(json.dumps(settings), encoding="utf8")
