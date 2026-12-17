@@ -22,22 +22,22 @@ from continuous_delivery_scripts.utils.configuration import configuration, Confi
 
 
 class TestLicenceHeader(unittest.TestCase):
-    def test_markdown_header_insertion_skips_directories(self):
+    def test_header_insertion_skips_directories(self):
         with TemporaryDirectory() as directory:
-            markdown_directory = directory / "directory.md"
-            markdown_directory.mkdir()
-            source = markdown_directory / "README.md"
-            source.write_text("# Heading\n", encoding="utf8")
+            html_directory = directory / "directory.html"
+            html_directory.mkdir()
+            source = html_directory / "index.html"
+            source.write_text("<h1>Heading</h1>\n", encoding="utf8")
 
             add_licence_header(0, directory)
 
-            self.assertTrue(markdown_directory.is_dir())
-            self.assertTrue(source.read_text(encoding="utf8").endswith("-->\n\n# Heading\n"))
+            self.assertTrue(html_directory.is_dir())
+            self.assertTrue(source.read_text(encoding="utf8").endswith("-->\n<h1>Heading</h1>\n"))
 
-    def test_markdown_header_insertion_skips_unwritable_files(self):
+    def test_header_insertion_skips_unwritable_files(self):
         with TemporaryDirectory() as directory:
-            source = directory / "README.md"
-            content = b"<!-- Copyright -->\n# Heading\n"
+            source = directory / "index.html"
+            content = b"<!-- Copyright -->\n<h1>Heading</h1>\n"
             source.write_bytes(content)
 
             permissions = stat.S_IMODE(source.stat().st_mode)
@@ -51,23 +51,25 @@ class TestLicenceHeader(unittest.TestCase):
 
             self.assertEqual(content, source.read_bytes())
 
-    def test_markdown_copyright_spacing_after_header_insertion(self):
+    def test_markdown_files_are_unchanged_on_repeated_runs(self):
         notice = b"<!--\nCopyright (C) 2020 Arm Limited\nSPDX-License-Identifier: Apache-2.0\n-->\n"
-        for newline in (b"\n", b"\r\n"):
-            for header in (b"", notice):
-                with self.subTest(newline=newline, header=header), TemporaryDirectory() as directory:
-                    source = directory / "README.md"
-                    body = b"# Heading\n\nText with trailing spaces.  \n<!-- Copyright in body -->\nUnchanged."
-                    source.write_bytes((header + body).replace(b"\n", newline))
+        body = b"# Heading\n\nText with trailing spaces.  \n<!-- Copyright in body -->\nUnchanged."
+        cases = {
+            "README.md": body,
+            "docs/guide.md": notice + b"\n" + body,
+            "docs/UPPER.MD": (notice + body).replace(b"\n", b"\r\n"),
+            "docs/mixed.Md": body.replace(b"\n", b"\r\n"),
+        }
+        with TemporaryDirectory() as directory:
+            (directory / "docs").mkdir()
+            for filename, content in cases.items():
+                (directory / filename).write_bytes(content)
 
-                    add_licence_header(0, directory)
-                    content = source.read_bytes()
-                    header, closing, remainder = content.partition(b"-->")
-                    self.assertIn(b"Copyright (C)", header)
-                    self.assertIn(b"SPDX-License-Identifier: Apache-2.0", header)
-                    self.assertEqual(b"-->", closing)
-                    # licenseheaders rewrites files using the platform's line endings.
-                    self.assertEqual((b"\n\n" + body).replace(b"\n", os.linesep.encode()), remainder)
+            for run in (1, 2):
+                add_licence_header(0, directory)
+                for filename, content in cases.items():
+                    with self.subTest(run=run, filename=filename):
+                        self.assertEqual(content, (directory / filename).read_bytes())
 
     def test_html_licence_headers_keep_the_existing_spacing(self):
         with TemporaryDirectory() as directory:
@@ -107,18 +109,7 @@ class TestLicenceHeader(unittest.TestCase):
 
             self.assertEqual(contents, skill_file.read_text(encoding="utf8"))
 
-    def test_other_markdown_files_still_receive_licence_headers(self):
-        with TemporaryDirectory() as directory:
-            markdown_file = directory / "guide.md"
-            markdown_file.write_text("# Guide\n", encoding="utf8")
-
-            add_licence_header(0, directory)
-
-            contents = markdown_file.read_text(encoding="utf8")
-            self.assertIn("SPDX-License-Identifier: Apache-2.0", contents)
-            self.assertNotEqual("# Guide\n", contents)
-
-    def test_skill_markdown_filename_is_present_in_licenseheaders_excludes(self):
+    def test_skill_exclusions_are_independent_of_markdown_wide_exclusion(self):
         config = get_tool_config(Path("template.tmpl"), Path("src"))
 
         self.assertIn("SKILL.md", config["exclude"])
